@@ -28,8 +28,7 @@ public abstract class AbstractSableMixinPlugin implements IMixinConfigPlugin {
 
    @Override
    public void onLoad(String mixinPackage) {
-      boolean sodiumLoaded = SableLoaderPlatform.INSTANCE.isModLoaded("sodium");
-      LOGGER.info("Using {} renderer mixins", sodiumLoaded ? "Vanilla with Sodium compatibility" : "Vanilla");
+      LOGGER.info("Using Vanilla renderer mixins");
    }
 
    @Override
@@ -39,16 +38,6 @@ public abstract class AbstractSableMixinPlugin implements IMixinConfigPlugin {
 
    @Override
    public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
-      String skip = System.getProperty("sable.port.skip");
-      if (skip != null) {
-         for (String part : skip.split(",")) {
-            if (!part.isBlank() && mixinClassName.contains(part.trim())) {
-               LOGGER.warn("PORT-DEBUG skipping mixin {}", mixinClassName);
-               return false;
-            }
-         }
-      }
-
       if (mixinClassName.startsWith("dev.ryanhcode.sable.mixin.sublevel_render.impl")) {
          return mixinClassName.startsWith("dev.ryanhcode.sable.mixin.sublevel_render.impl.sodium")
             ? this.modLoadedCache.computeIfAbsent("sodium", x -> SableLoaderPlatform.INSTANCE.isModLoaded("sodium"))

@@ -1,25 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.zurrtum.create.content.kinetics.base.KineticBlockEntity
- *  com.zurrtum.create.content.kinetics.base.RotatedPillarKineticBlock
- *  com.zurrtum.create.content.kinetics.crusher.CrushingWheelBlock
- *  com.zurrtum.create.content.kinetics.crusher.CrushingWheelBlockEntity
- *  com.zurrtum.create.foundation.block.IBE
- *  net.minecraft.core.BlockPos
- *  net.minecraft.core.Direction$Axis
- *  net.minecraft.core.Vec3i
- *  net.minecraft.world.entity.Entity
- *  net.minecraft.world.level.BlockGetter
- *  net.minecraft.world.level.Level
- *  net.minecraft.world.level.block.state.BlockBehaviour$Properties
- *  net.minecraft.world.level.block.state.BlockState
- *  net.minecraft.world.level.block.state.properties.Property
- *  net.minecraft.world.phys.Vec3
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.Overwrite
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.crushing_wheel;
 
 import com.zurrtum.create.content.kinetics.base.KineticBlockEntity;

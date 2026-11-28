@@ -1,18 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.zurrtum.create.content.kinetics.mechanicalArm.ArmBlockEntity
- *  com.zurrtum.create.foundation.blockEntity.SmartBlockEntity
- *  net.minecraft.core.BlockPos
- *  net.minecraft.core.Vec3i
- *  net.minecraft.world.level.block.entity.BlockEntityType
- *  net.minecraft.world.level.block.state.BlockState
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Inject
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.mechnical_arm;
 
 import com.zurrtum.create.content.kinetics.mechanicalArm.ArmBlockEntity;

@@ -1,15 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.zurrtum.create.content.kinetics.base.KineticBlockEntity
- *  com.zurrtum.create.content.kinetics.belt.BeltBlockEntity
- *  net.minecraft.core.BlockPos
- *  net.minecraft.world.level.block.entity.BlockEntity
- *  net.minecraft.world.level.block.entity.BlockEntityType
- *  net.minecraft.world.level.block.state.BlockState
- *  org.spongepowered.asm.mixin.Mixin
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.belt;
 
 import com.zurrtum.create.content.kinetics.base.KineticBlockEntity;

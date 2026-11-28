@@ -1,17 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.sugar.Local
- *  com.zurrtum.create.content.logistics.factoryBoard.FactoryPanelConnectionHandler
- *  net.minecraft.client.Minecraft
- *  net.minecraft.core.BlockPos
- *  net.minecraft.core.Vec3i
- *  net.minecraft.world.level.Level
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Redirect
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.factory_panel;
 
 import com.llamalad7.mixinextras.sugar.Local;

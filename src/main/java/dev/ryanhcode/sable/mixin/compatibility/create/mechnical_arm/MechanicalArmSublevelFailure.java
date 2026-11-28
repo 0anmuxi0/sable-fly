@@ -1,24 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.sugar.Local
- *  com.llamalad7.mixinextras.sugar.Share
- *  com.llamalad7.mixinextras.sugar.ref.LocalRef
- *  com.zurrtum.create.content.kinetics.mechanicalArm.ArmInteractionPoint
- *  com.zurrtum.create.content.kinetics.mechanicalArm.ArmInteractionPointHandler
- *  com.zurrtum.create.client.catnip.lang.LangBuilder
- *  net.minecraft.ChatFormatting
- *  net.minecraft.core.BlockPos
- *  net.minecraft.core.Vec3i
- *  net.minecraft.network.chat.Component
- *  net.minecraft.network.chat.MutableComponent
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Inject
- *  org.spongepowered.asm.mixin.injection.Redirect
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfo
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.mechnical_arm;
 
 import com.llamalad7.mixinextras.sugar.Local;

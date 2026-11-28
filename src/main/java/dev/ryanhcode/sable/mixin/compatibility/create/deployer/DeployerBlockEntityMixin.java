@@ -1,28 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.sugar.Local
- *  com.zurrtum.create.content.kinetics.deployer.DeployerBlockEntity
- *  com.zurrtum.create.foundation.blockEntity.SmartBlockEntity
- *  javax.annotation.Nullable
- *  com.zurrtum.create.client.catnip.data.Iterate
- *  net.minecraft.core.BlockPos
- *  net.minecraft.core.Direction
- *  net.minecraft.core.Position
- *  net.minecraft.core.Vec3i
- *  net.minecraft.world.level.Level
- *  net.minecraft.world.level.block.entity.BlockEntity
- *  net.minecraft.world.level.block.entity.BlockEntityType
- *  net.minecraft.world.level.block.state.BlockState
- *  net.minecraft.world.phys.BlockHitResult
- *  net.minecraft.world.phys.Vec3
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.Unique
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.ModifyArg
- *  org.spongepowered.asm.mixin.injection.Redirect
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.deployer;
 
 import com.llamalad7.mixinextras.sugar.Local;

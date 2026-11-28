@@ -1,22 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.injector.wrapoperation.Operation
- *  com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation
- *  com.llamalad7.mixinextras.sugar.Local
- *  com.mojang.blaze3d.vertex.PoseStack
- *  com.zurrtum.create.client.content.schematics.client.SchematicTransformation
- *  com.zurrtum.create.client.flywheel.lib.transform.PoseTransformStack
- *  com.zurrtum.create.client.flywheel.lib.transform.Translate
- *  com.zurrtum.create.client.catnip.math.VecHelper
- *  net.minecraft.core.BlockPos
- *  net.minecraft.core.Position
- *  net.minecraft.world.phys.Vec3
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.Shadow
- *  org.spongepowered.asm.mixin.injection.At
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.schematics;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;

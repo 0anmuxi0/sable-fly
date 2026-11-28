@@ -1,62 +1,50 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.zurrtum.create.content.equipment.bell.AbstractBellBlock
- *  dev.ryanhcode.sable.companion.math.JOMLConversion
- *  net.minecraft.core.BlockPos
- *  net.minecraft.core.Direction
- *  net.minecraft.server.level.ServerLevel
- *  net.minecraft.world.level.Level
- *  net.minecraft.world.level.block.state.BlockState
- *  net.minecraft.world.level.block.state.properties.BellAttachType
- *  net.minecraft.world.level.block.state.properties.Property
- *  net.minecraft.world.phys.Vec3
- *  org.joml.Vector3d
- */
 package dev.ryanhcode.sable.physics.callback;
 
 import com.zurrtum.create.content.equipment.bell.AbstractBellBlock;
 import dev.ryanhcode.sable.api.physics.callback.BlockSubLevelCollisionCallback;
 import dev.ryanhcode.sable.companion.math.JOMLConversion;
 import dev.ryanhcode.sable.mixin.compatibility.create.impact.AbstractBellBlockAccessor;
-import dev.ryanhcode.sable.physics.callback.FragileBlockCallback;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BellAttachType;
-import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3d;
 
-public class AbstractBellBlockCallback
-extends FragileBlockCallback {
+public class AbstractBellBlockCallback extends FragileBlockCallback {
+
     public static final AbstractBellBlockCallback INSTANCE = new AbstractBellBlockCallback();
 
-    @Override
-    public boolean shouldTriggerFor(BlockState state) {
-        return state.getBlock() instanceof AbstractBellBlock;
+    public AbstractBellBlockCallback() {
     }
 
     @Override
-    public BlockSubLevelCollisionCallback.CollisionResult onHit(ServerLevel level, BlockPos pos, BlockState state, Vector3d hitPos) {
-        Vec3 hitDir = Vec3.atCenterOf(pos).subtract(hitPos.x, hitPos.y, hitPos.z);
-        Direction facing = (Direction)state.getValue((Property)AbstractBellBlock.FACING);
-        BellAttachType attachment = (BellAttachType)state.getValue((Property)AbstractBellBlock.ATTACHMENT);
+    public boolean shouldTriggerFor(final BlockState state) {
+        return state.getBlock() instanceof AbstractBellBlock<?>;
+    }
+
+    @Override
+    public BlockSubLevelCollisionCallback.CollisionResult onHit(final ServerLevel level, final BlockPos pos, final BlockState state, final Vector3d hitPos) {
+        final Vec3 hitDir = Vec3.atCenterOf(pos).subtract(hitPos.x, hitPos.y, hitPos.z);
+        final Direction facing = state.getValue(AbstractBellBlock.FACING);
+        final BellAttachType attachment = state.getValue(AbstractBellBlock.ATTACHMENT);
+
         int xMul = Math.abs(facing.getStepX());
         int zMul = Math.abs(facing.getStepZ());
+
         if (attachment == BellAttachType.CEILING) {
             xMul = 1;
             zMul = 1;
         }
-        Direction ringDir = Direction.getApproximateNearest((double)(hitDir.x * (double)xMul), (double)0.0, (double)(hitDir.z * (double)zMul)).getOpposite();
-        AbstractBellBlock block = (AbstractBellBlock)state.getBlock();
+
+        final Direction ringDir = Direction.getApproximateNearest(hitDir.x * xMul, 0.0, hitDir.z * zMul).getOpposite();
+        final AbstractBellBlock<?> block = (AbstractBellBlock<?>) state.getBlock();
+
         if (block.canRingFrom(state, ringDir, 0.0)) {
-            ((AbstractBellBlockAccessor)block).invokeRing((Level)level, pos, ringDir, null);
+            ((AbstractBellBlockAccessor) block).invokeRing(level, pos, ringDir, null);
         }
+
         return new BlockSubLevelCollisionCallback.CollisionResult(JOMLConversion.ZERO, false);
     }
 }
-

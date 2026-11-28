@@ -1,27 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.injector.wrapoperation.Operation
- *  com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation
- *  com.zurrtum.create.content.kinetics.crusher.CrushingWheelControllerBlockEntity
- *  com.zurrtum.create.foundation.blockEntity.SmartBlockEntity
- *  dev.ryanhcode.sable.companion.math.BoundingBox3d
- *  dev.ryanhcode.sable.companion.math.Pose3dc
- *  net.minecraft.core.BlockPos
- *  net.minecraft.world.entity.Entity
- *  net.minecraft.world.level.block.entity.BlockEntity
- *  net.minecraft.world.level.block.entity.BlockEntityType
- *  net.minecraft.world.level.block.state.BlockState
- *  net.minecraft.world.phys.AABB
- *  net.minecraft.world.phys.Vec3
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.Shadow
- *  org.spongepowered.asm.mixin.Unique
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Inject
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfo
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.crushing_wheel_entity_processing;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;

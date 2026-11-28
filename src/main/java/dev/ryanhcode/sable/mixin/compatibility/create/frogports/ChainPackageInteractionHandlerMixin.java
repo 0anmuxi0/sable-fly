@@ -1,19 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.sugar.Local
- *  com.zurrtum.create.content.kinetics.chainConveyor.ChainConveyorPackage$ChainConveyorPackagePhysicsData
- *  com.zurrtum.create.content.kinetics.chainConveyor.ChainPackageInteractionHandler
- *  com.zurrtum.create.client.foundation.utility.RaycastHelper
- *  net.minecraft.client.player.LocalPlayer
- *  net.minecraft.core.Position
- *  net.minecraft.world.entity.player.Player
- *  net.minecraft.world.phys.Vec3
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Redirect
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.frogports;
 
 import com.llamalad7.mixinextras.sugar.Local;

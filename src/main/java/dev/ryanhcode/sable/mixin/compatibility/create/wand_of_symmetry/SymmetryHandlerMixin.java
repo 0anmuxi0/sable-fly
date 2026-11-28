@@ -1,17 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.sugar.Local
- *  com.mojang.blaze3d.vertex.PoseStack
- *  com.zurrtum.create.content.equipment.symmetryWand.SymmetryHandler
- *  net.minecraft.core.BlockPos
- *  net.minecraft.core.Vec3i
- *  net.minecraft.world.phys.Vec3
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Redirect
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.wand_of_symmetry;
 
 import com.llamalad7.mixinextras.sugar.Local;

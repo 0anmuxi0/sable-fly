@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.zurrtum.create.client.content.trains.track.CurvedTrackDestroyPacket
- *  com.zurrtum.create.client.content.trains.track.TrackBlockEntity
- *  net.minecraft.core.BlockPos
- *  net.minecraft.core.Position
- *  org.spongepowered.asm.mixin.Mixin
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.tracks;
 
 import com.zurrtum.create.infrastructure.packet.c2s.CurvedTrackDestroyPacket;

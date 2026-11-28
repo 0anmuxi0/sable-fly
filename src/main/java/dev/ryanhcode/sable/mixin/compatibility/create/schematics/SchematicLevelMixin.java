@@ -1,12 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  it.unimi.dsi.fastutil.objects.ObjectArrayList
- *  com.zurrtum.create.client.catnip.levelWrappers.SchematicLevel
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.Unique
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.schematics;
 
 import dev.ryanhcode.sable.mixinterface.compatibility.create.schematics.SchematicLevelExtension;

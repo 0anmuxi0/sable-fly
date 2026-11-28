@@ -1,23 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.zurrtum.create.content.contraptions.actors.harvester.HarvesterBlockEntity
- *  com.zurrtum.create.content.contraptions.behaviour.MovementContext
- *  com.zurrtum.create.foundation.blockEntity.CachedRenderBBBlockEntity
- *  dev.ryanhcode.sable.companion.math.JOMLConversion
- *  com.zurrtum.create.client.catnip.animation.LerpedFloat
- *  com.zurrtum.create.client.catnip.animation.LerpedFloat$Chaser
- *  net.minecraft.core.BlockPos
- *  net.minecraft.core.Position
- *  net.minecraft.core.Vec3i
- *  net.minecraft.world.level.block.entity.BlockEntity
- *  net.minecraft.world.level.block.entity.BlockEntityType
- *  net.minecraft.world.level.block.state.BlockState
- *  net.minecraft.world.phys.Vec3
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.Unique
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.behaviour_compatibility.harvester_block_entity;
 
 import com.zurrtum.create.content.contraptions.actors.harvester.HarvesterBlockEntity;

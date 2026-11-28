@@ -1,9 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  net.minecraft.core.HolderLookup$Provider
- */
 package dev.ryanhcode.sable.mixinterface.compatibility.create;
 
 import net.minecraft.core.HolderLookup;

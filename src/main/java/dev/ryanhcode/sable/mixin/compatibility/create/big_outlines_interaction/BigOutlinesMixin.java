@@ -1,26 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.injector.wrapoperation.Operation
- *  com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation
- *  com.llamalad7.mixinextras.sugar.Local
- *  com.zurrtum.create.foundation.block.BigOutlines
- *  com.zurrtum.create.client.foundation.utility.RaycastHelper$PredicateTraceResult
- *  com.zurrtum.create.client.catnip.animation.AnimationTickHolder
- *  net.minecraft.client.Minecraft
- *  net.minecraft.core.BlockPos
- *  net.minecraft.core.Position
- *  net.minecraft.world.level.Level
- *  net.minecraft.world.level.LevelAccessor
- *  net.minecraft.world.phys.BlockHitResult
- *  net.minecraft.world.phys.Vec3
- *  net.minecraft.world.phys.shapes.VoxelShape
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.Unique
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Redirect
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.big_outlines_interaction;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;

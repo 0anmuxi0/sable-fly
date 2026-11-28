@@ -1,30 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.injector.wrapoperation.Operation
- *  com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation
- *  com.llamalad7.mixinextras.sugar.Local
- *  com.zurrtum.create.content.kinetics.fan.AirCurrent
- *  com.zurrtum.create.content.kinetics.fan.IAirCurrentSource
- *  dev.ryanhcode.sable.companion.math.BoundingBox3d
- *  dev.ryanhcode.sable.companion.math.JOMLConversion
- *  dev.ryanhcode.sable.companion.math.Pose3dc
- *  net.minecraft.core.Vec3i
- *  net.minecraft.util.Mth
- *  net.minecraft.world.entity.Entity
- *  net.minecraft.world.phys.AABB
- *  net.minecraft.world.phys.Vec3
- *  org.joml.Vector3d
- *  org.spongepowered.asm.mixin.Final
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.Shadow
- *  org.spongepowered.asm.mixin.Unique
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Inject
- *  org.spongepowered.asm.mixin.injection.Redirect
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfo
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.airflow;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;

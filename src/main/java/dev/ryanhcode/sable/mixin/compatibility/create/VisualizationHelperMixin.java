@@ -41,6 +41,9 @@ public class VisualizationHelperMixin {
         if (Sable.HELPER.getContaining(blockEntity) == null) {
             return (BlockEntityVisualizer)original.call(blockEntity);
         }
-        return null;
+        if (!FlywheelCompat.ENABLED || !FlywheelWhitelist.contains(blockEntity.getType())) {
+            return null;
+        }
+        return (BlockEntityVisualizer)original.call(blockEntity);
     }
 }

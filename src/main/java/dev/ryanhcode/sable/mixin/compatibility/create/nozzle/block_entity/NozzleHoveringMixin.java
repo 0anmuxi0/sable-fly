@@ -1,32 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.zurrtum.create.content.kinetics.fan.NozzleBlockEntity
- *  com.zurrtum.create.foundation.blockEntity.SmartBlockEntity
- *  dev.ryanhcode.sable.companion.math.JOMLConversion
- *  com.zurrtum.create.client.catnip.data.Couple
- *  net.minecraft.core.BlockPos
- *  net.minecraft.core.Position
- *  net.minecraft.core.Vec3i
- *  net.minecraft.world.level.ClipContext
- *  net.minecraft.world.level.ClipContext$Block
- *  net.minecraft.world.level.ClipContext$Fluid
- *  net.minecraft.world.level.block.entity.BlockEntity
- *  net.minecraft.world.level.block.entity.BlockEntityType
- *  net.minecraft.world.level.block.state.BlockState
- *  net.minecraft.world.phys.BlockHitResult
- *  net.minecraft.world.phys.Vec3
- *  net.minecraft.world.phys.shapes.CollisionContext
- *  org.joml.Vector3d
- *  org.joml.Vector3dc
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.Shadow
- *  org.spongepowered.asm.mixin.Unique
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Inject
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfo
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.nozzle.block_entity;
 
 import com.zurrtum.create.content.kinetics.fan.NozzleBlockEntity;

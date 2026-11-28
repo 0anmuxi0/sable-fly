@@ -1,16 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.sugar.Local
- *  com.zurrtum.create.content.logistics.packagePort.PackagePortPlacementPacket
- *  net.minecraft.core.Position
- *  net.minecraft.server.level.ServerPlayer
- *  net.minecraft.world.phys.Vec3
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Redirect
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.frogports;
 
 import com.llamalad7.mixinextras.sugar.Local;

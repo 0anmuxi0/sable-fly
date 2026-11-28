@@ -1,6 +1,4 @@
 /*
- * Decompiled with CFR 0.152.
- * 
  * Sable-Fly 26.3 移植说明：
  * Create 26.3 已将 BlockEntity 的 NBT 序列化从 CompoundTag + HolderLookup.Provider
  * 迁移到 ValueOutput / ValueInput（见 KineticBlockEntity.write(ValueOutput, boolean)

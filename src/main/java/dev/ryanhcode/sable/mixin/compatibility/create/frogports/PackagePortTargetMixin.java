@@ -1,24 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.sugar.Local
- *  com.zurrtum.create.content.kinetics.chainConveyor.ChainConveyorBlockEntity
- *  com.zurrtum.create.content.logistics.packagePort.PackagePortTarget$ChainConveyorFrogportTarget
- *  com.zurrtum.create.infrastructure.config.AllConfigs
- *  net.minecraft.core.BlockPos
- *  net.minecraft.core.Position
- *  net.minecraft.world.item.ItemStack
- *  net.minecraft.world.level.Level
- *  net.minecraft.world.level.LevelAccessor
- *  net.minecraft.world.phys.Vec3
- *  org.jetbrains.annotations.Nullable
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.Shadow
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Inject
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.frogports;
 
 import com.llamalad7.mixinextras.sugar.Local;

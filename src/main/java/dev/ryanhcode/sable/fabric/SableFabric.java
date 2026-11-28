@@ -3,6 +3,7 @@ package dev.ryanhcode.sable.fabric;
 import dev.ryanhcode.sable.Sable;
 import dev.ryanhcode.sable.SableCommonEvents;
 import dev.ryanhcode.sable.SableConfig;
+import dev.ryanhcode.sable.SableServerConfig;
 import dev.ryanhcode.sable.command.SableCommand;
 import dev.ryanhcode.sable.command.argument.SubLevelSelectorModifiers;
 import dev.ryanhcode.sable.fabric.network.FabricSablePacketContext;
@@ -52,6 +53,7 @@ public final class SableFabric implements ModInitializer {
       ServerLifecycleEvents.SYNC_DATA_PACK_CONTENTS
          .register((SyncDataPackContents)(player, joined) -> SableCommonEvents.syncDataPacket(SablePacketSink.player(player)));
       ConfigRegistry.INSTANCE.register("sable", Type.COMMON, SableConfig.SPEC);
+      ConfigRegistry.INSTANCE.register("sable", Type.SERVER, SableServerConfig.SPEC);
    }
 
    private static <T extends SableTCPPacket> void registerPacket(SableTCPPackets.Entry<T> entry) {

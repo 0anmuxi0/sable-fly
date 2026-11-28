@@ -45,8 +45,15 @@ public record ClientboundSableUDPActivationPacket(UUID uuid) implements SableTCP
          Sable.LOGGER.info("Received UDP authentication request, ignoring due to disabled attempt_udp_networking config");
       } else {
          Connection connection = Minecraft.getInstance().getConnection().getConnection();
-         ConnectionExtension connectionExtension = (ConnectionExtension)connection;
+         if (!(connection instanceof ConnectionExtension connectionExtension)) {
+            Sable.LOGGER.debug("Ignoring UDP activation because this connection has no UDP transport; TCP remains active");
+            return;
+         }
          Channel channel = connectionExtension.sable$getUDPChannel();
+         if (channel == null) {
+            Sable.LOGGER.debug("Ignoring UDP activation because no UDP channel is available; TCP remains active");
+            return;
+         }
          InetSocketAddress baseAddress = (InetSocketAddress)connection.getRemoteAddress();
          InetSocketAddress remoteAddress = new InetSocketAddress(baseAddress.getAddress(), baseAddress.getPort());
          Sable.LOGGER.info("Received UDP authentication request, sending response over UDP to {}", remoteAddress);

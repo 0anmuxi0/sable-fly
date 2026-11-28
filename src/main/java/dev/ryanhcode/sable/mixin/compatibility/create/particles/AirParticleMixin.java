@@ -1,26 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.zurrtum.create.client.foundation.particle.AirParticle
- *  com.zurrtum.create.client.foundation.particle.AirParticleData
- *  com.zurrtum.create.client.catnip.math.VecHelper
- *  net.minecraft.client.multiplayer.ClientLevel
- *  net.minecraft.client.particle.SimpleAnimatedParticle
- *  net.minecraft.client.particle.SpriteSet
- *  net.minecraft.core.Direction$Axis
- *  net.minecraft.util.Mth
- *  net.minecraft.world.level.Level
- *  net.minecraft.world.phys.Vec3
- *  org.joml.Vector3d
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.Overwrite
- *  org.spongepowered.asm.mixin.Shadow
- *  org.spongepowered.asm.mixin.Unique
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Inject
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfo
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.particles;
 
 import com.zurrtum.create.client.infrastructure.particle.AirParticle;

@@ -80,7 +80,10 @@ public abstract class EntityMixin implements EntityMovementExtension {
    @Shadow
    public abstract Level level();
 
-   @WrapOperation(require = 0, method = {"move(Lnet/minecraft/world/entity/MoverType;Lnet/minecraft/world/phys/Vec3;)V"},
+   // [L-5] 与 Create-Fly com.zurrtum.create.mixin.EntityMixin（及 client/mixin/EntityMixin）同时作用于 Entity#move，
+   //       @WrapOperation 链顺序敏感；require=1 以便 Create-Fly 改签名时立即暴露而非静默退化。
+   //       Create-Fly 升级时重点回归：子关卡内实体碰撞 / 坐骑移动 / 游泳推流。
+   @WrapOperation(require = 1, method = {"move(Lnet/minecraft/world/entity/MoverType;Lnet/minecraft/world/phys/Vec3;)V"},
       at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/world/entity/Entity;setOnGroundWithMovement(ZZLnet/minecraft/world/phys/Vec3;)V"
@@ -94,7 +97,10 @@ public abstract class EntityMixin implements EntityMovementExtension {
       original.call(instance, this.verticalCollisionBelow, this.horizontalCollision, arg);
    }
 
-   @WrapOperation(require = 0, method = {"restituteMovementAfterCollisions(Lnet/minecraft/world/level/block/state/BlockState;ZZLnet/minecraft/world/phys/Vec3;)V"},
+   // [L-5] 与 Create-Fly com.zurrtum.create.mixin.EntityMixin（及 client/mixin/EntityMixin）同时作用于 Entity#move，
+   //       @WrapOperation 链顺序敏感；require=1 以便 Create-Fly 改签名时立即暴露而非静默退化。
+   //       Create-Fly 升级时重点回归：子关卡内实体碰撞 / 坐骑移动 / 游泳推流。
+   @WrapOperation(require = 1, method = {"restituteMovementAfterCollisions(Lnet/minecraft/world/level/block/state/BlockState;ZZLnet/minecraft/world/phys/Vec3;)V"},
       at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/world/level/block/Block;bounceOn(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/Entity;D)V"
@@ -121,7 +127,10 @@ public abstract class EntityMixin implements EntityMovementExtension {
       }
    }
 
-   @WrapOperation(require = 0, method = {"move(Lnet/minecraft/world/entity/MoverType;Lnet/minecraft/world/phys/Vec3;)V"},
+   // [L-5] 与 Create-Fly com.zurrtum.create.mixin.EntityMixin（及 client/mixin/EntityMixin）同时作用于 Entity#move，
+   //       @WrapOperation 链顺序敏感；require=1 以便 Create-Fly 改签名时立即暴露而非静默退化。
+   //       Create-Fly 升级时重点回归：子关卡内实体碰撞 / 坐骑移动 / 游泳推流。
+   @WrapOperation(require = 1, method = {"move(Lnet/minecraft/world/entity/MoverType;Lnet/minecraft/world/phys/Vec3;)V"},
       at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/world/entity/Entity;checkFallDamage(DZLnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/BlockPos;)V"
@@ -167,6 +176,9 @@ public abstract class EntityMixin implements EntityMovementExtension {
       }
    }
 
+   // [L-5] 与 Create-Fly com.zurrtum.create.mixin.EntityMixin（及 client/mixin/EntityMixin）同时作用于 Entity#move，
+   //       @WrapOperation 链顺序敏感；require=1 以便 Create-Fly 改签名时立即暴露而非静默退化。
+   //       Create-Fly 升级时重点回归：子关卡内实体碰撞 / 坐骑移动 / 游泳推流。
    @Redirect(require = 0, method = {"move(Lnet/minecraft/world/entity/MoverType;Lnet/minecraft/world/phys/Vec3;)V"},
       at = {@At(
          value = "INVOKE",
@@ -216,6 +228,9 @@ public abstract class EntityMixin implements EntityMovementExtension {
       return afterVanillaCollision;
    }
 
+   // [L-5] 与 Create-Fly com.zurrtum.create.mixin.EntityMixin（及 client/mixin/EntityMixin）同时作用于 Entity#move，
+   //       @WrapOperation 链顺序敏感；require=1 以便 Create-Fly 改签名时立即暴露而非静默退化。
+   //       Create-Fly 升级时重点回归：子关卡内实体碰撞 / 坐骑移动 / 游泳推流。
    @Inject(require = 0, method = {"move(Lnet/minecraft/world/entity/MoverType;Lnet/minecraft/world/phys/Vec3;)V"},
       at = {@At("TAIL")}
    )

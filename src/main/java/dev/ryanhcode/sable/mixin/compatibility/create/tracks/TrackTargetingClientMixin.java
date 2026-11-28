@@ -1,6 +1,4 @@
 /*
- * Decompiled with CFR 0.152.
- * 
  * Sable-Fly 26.3 移植说明：
  * 原 @Redirect 目标是 PoseTransformStack.translate(Vec3)Translate，
  * Create 26.3 的 TrackTargetingClient.render(Minecraft, PoseStack, SubmitNodeCollector, Vec3)

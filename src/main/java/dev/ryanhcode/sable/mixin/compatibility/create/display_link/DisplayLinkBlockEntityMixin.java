@@ -1,18 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.zurrtum.create.content.redstone.displayLink.DisplayLinkBlockEntity
- *  com.zurrtum.create.content.redstone.displayLink.LinkWithBulbBlockEntity
- *  com.zurrtum.create.infrastructure.config.AllConfigs
- *  net.minecraft.core.BlockPos
- *  net.minecraft.world.level.block.entity.BlockEntityType
- *  net.minecraft.world.level.block.state.BlockState
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Inject
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.display_link;
 
 import com.zurrtum.create.content.redstone.displayLink.DisplayLinkBlockEntity;

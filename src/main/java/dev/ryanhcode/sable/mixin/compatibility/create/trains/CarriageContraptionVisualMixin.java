@@ -1,6 +1,4 @@
 /*
- * Decompiled with CFR 0.152.
- * 
  * Sable-Fly 26.3 移植说明：
  * Create 26.3 的 CarriageContraptionVisual.animate(float) 已不再使用
  * PoseTransformStack.translate(Vector3fc)Translate，改为直接操作
@@ -17,7 +15,7 @@ import com.zurrtum.create.client.flywheel.api.visualization.VisualizationContext
 import com.zurrtum.create.client.flywheel.lib.transform.PoseTransformStack;
 import com.zurrtum.create.client.flywheel.lib.transform.Translate;
 import dev.ryanhcode.sable.api.sublevel.SubLevelContainer;
-import dev.ryanhcode.sable.compatibility.flywheel.FlywheelCompatNeoForge;
+import dev.ryanhcode.sable.compatibility.flywheel.FlywheelCompatFabric;
 import net.minecraft.core.Vec3i;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.ChunkPos;
@@ -51,7 +49,7 @@ extends ContraptionVisual<CarriageContraptionEntity> {
             return instance;
         }
         int plotX = (chunkPos.x >> container.getLogPlotSize()) - container.getOrigin().x;
-        FlywheelCompatNeoForge.SubLevelFlwRenderState state = FlywheelCompatNeoForge.getInfo(ChunkPos.pack((int)plotX, (int)(plotZ = (chunkPos.z >> container.getLogPlotSize()) - container.getOrigin().y)));
+        FlywheelCompatFabric.SubLevelFlwRenderState state = FlywheelCompatFabric.getInfo(ChunkPos.pack((int)plotX, (int)(plotZ = (chunkPos.z >> container.getLogPlotSize()) - container.getOrigin().y)));
         if (state == null) {
             instance.translate(vector3fc);
             return instance;

@@ -1,22 +1,16 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.zurrtum.create.client.flywheel.api.visualization.VisualEmbedding
- *  net.minecraft.world.level.block.entity.BlockEntity
- */
 package dev.ryanhcode.sable.mixinhelper.compatibility.flywheel;
 
 import com.zurrtum.create.client.flywheel.api.visualization.VisualEmbedding;
-import java.util.List;
 import net.minecraft.world.level.block.entity.BlockEntity;
+
+import java.util.List;
 
 public final class SubLevelEmbedding {
     private final VisualEmbedding embedding;
     private final List<BlockEntity> blockEntities;
     private int latestSkyLightScale;
 
-    public SubLevelEmbedding(VisualEmbedding embedding, List<BlockEntity> blockEntities, int latestSkyLightScale) {
+    public SubLevelEmbedding(final VisualEmbedding embedding, final List<BlockEntity> blockEntities, final int latestSkyLightScale) {
         this.embedding = embedding;
         this.blockEntities = blockEntities;
         this.latestSkyLightScale = latestSkyLightScale;
@@ -34,12 +28,15 @@ public final class SubLevelEmbedding {
         return this.latestSkyLightScale;
     }
 
-    public void setLatestSkyLightScale(int latestSkyLightScale) {
+    public void setLatestSkyLightScale(final int latestSkyLightScale) {
         this.latestSkyLightScale = latestSkyLightScale;
     }
 
+    @Override
     public String toString() {
-        return "SubLevelEmbedding[embedding=" + String.valueOf(this.embedding) + ", blockEntities=" + String.valueOf(this.blockEntities) + ", latestSkyLightScale=" + this.latestSkyLightScale + "]";
+        return "SubLevelEmbedding[" +
+                "embedding=" + this.embedding + ", " +
+                "blockEntities=" + this.blockEntities + ", " +
+                "latestSkyLightScale=" + this.latestSkyLightScale + ']';
     }
 }
-

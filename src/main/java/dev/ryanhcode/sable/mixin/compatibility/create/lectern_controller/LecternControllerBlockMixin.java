@@ -1,15 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.zurrtum.create.content.redstone.link.controller.LecternControllerBlock
- *  com.zurrtum.create.content.redstone.link.controller.LecternControllerBlockEntity
- *  net.minecraft.core.BlockPos
- *  net.minecraft.server.level.ServerLevel
- *  net.minecraft.world.level.block.entity.BlockEntity
- *  net.minecraft.world.level.block.state.BlockState
- *  org.spongepowered.asm.mixin.Mixin
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.lectern_controller;
 
 import com.zurrtum.create.content.redstone.link.controller.LecternControllerBlock;

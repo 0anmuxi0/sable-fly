@@ -54,7 +54,8 @@ public abstract class EntityRendererMixin {
          .add(lightProbeOffset.x, lightProbeOffset.y, lightProbeOffset.z);
       BlockPos blockpos = BlockPos.containing(lightProbePosition.x, lightProbePosition.y, lightProbePosition.z);
       return LightCoordsUtil.pack(
-         LightCoordsUtil.block(original), sable$getSubLevelAccountedSkyLight(original, arg.level(), LightLayer.SKY, blockpos, lightProbePosition)
+         sable$getSubLevelAccountedBlockLight(original, arg.level(), LightLayer.BLOCK, blockpos, lightProbePosition),
+         sable$getSubLevelAccountedSkyLight(original, arg.level(), LightLayer.SKY, blockpos, lightProbePosition)
       );
    }
 
@@ -115,6 +116,29 @@ public abstract class EntityRendererMixin {
       }
 
       return baseBrightness;
+   }
+
+   @Redirect(require = 0, method = {"getBlockLightLevel"},
+      at = {@At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/world/level/Level;getBrightness(Lnet/minecraft/world/level/LightLayer;Lnet/minecraft/core/BlockPos;)I"
+      )})
+   private int sable$getBlockLightLevel(Level instance, LightLayer lightLayer, BlockPos blockPos) {
+      return sable$getSubLevelAccountedBlockLight(-1, instance, lightLayer, blockPos, JOMLConversion.atCenterOf(blockPos));
+   }
+
+   @Unique
+   private static int sable$getSubLevelAccountedBlockLight(int original, Level instance, LightLayer lightLayer, BlockPos blockPos, Vector3dc probePosition) {
+      Iterable<SubLevel> all = Sable.HELPER.getAllIntersecting(instance, new BoundingBox3d(blockPos).expand(2.0));
+      int brightness = original == -1 ? instance.getBrightness(lightLayer, blockPos) : LightCoordsUtil.block(original);
+      MutableBlockPos localPosition = new MutableBlockPos();
+      Vector3d tempProbePosition = new Vector3d();
+      for (SubLevel subLevel : all) {
+         ((ClientSubLevel)subLevel).renderPose().transformPositionInverse(probePosition, tempProbePosition);
+         localPosition.set(tempProbePosition.x, tempProbePosition.y, tempProbePosition.z);
+         brightness = Math.max(brightness, subLevel.getLevel().getBrightness(lightLayer, localPosition));
+      }
+      return brightness;
    }
 
    @Inject(require = 0, method = {"shouldRender"},

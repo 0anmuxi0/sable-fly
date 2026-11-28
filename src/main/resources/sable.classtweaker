@@ -95,3 +95,10 @@ accessible field net/minecraft/world/entity/Entity removalReason Lnet/minecraft/
 extendable method net/minecraft/world/entity/Entity getEyePosition (F)Lnet/minecraft/world/phys/Vec3;
 extendable method net/minecraft/world/entity/Entity setRemoved (Lnet/minecraft/world/entity/Entity$RemovalReason;)V
 
+# mc26.3 access widener gaps (L-3)
+# CameraTypeMixin: add custom camera types via enum constructor
+accessible method net/minecraft/client/CameraType <init> (Ljava/lang/String;IZZ)V
+# LivingEntityMixin (entities_stick_sublevels): rebuild interpolation handler
+accessible method net/minecraft/world/entity/LivingEntity createInterpolationHandler ()Lnet/minecraft/world/entity/InterpolationHandler;
+# punching/ItemInvoker: player POV hit result
+accessible method net/minecraft/world/item/Item getPlayerPOVHitResult (Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/level/ClipContext;)Lnet/minecraft/world/phys/BlockHitResult;

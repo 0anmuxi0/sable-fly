@@ -1,23 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.injector.wrapoperation.Operation
- *  com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation
- *  com.llamalad7.mixinextras.sugar.Local
- *  com.zurrtum.create.content.kinetics.drill.DrillBlock
- *  com.zurrtum.create.content.kinetics.saw.SawBlock
- *  dev.ryanhcode.sable.companion.math.JOMLConversion
- *  dev.ryanhcode.sable.companion.math.Pose3dc
- *  net.minecraft.core.Position
- *  net.minecraft.world.level.Level
- *  net.minecraft.world.phys.AABB
- *  org.joml.Quaterniondc
- *  org.joml.Vector3d
- *  org.joml.Vector3dc
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.block_breakers;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;

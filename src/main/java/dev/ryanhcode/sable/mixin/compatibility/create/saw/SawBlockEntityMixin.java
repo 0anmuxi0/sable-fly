@@ -1,22 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.zurrtum.create.content.kinetics.base.BlockBreakingKineticBlockEntity
- *  com.zurrtum.create.content.kinetics.saw.SawBlockEntity
- *  dev.ryanhcode.sable.companion.math.JOMLConversion
- *  net.minecraft.core.BlockPos
- *  net.minecraft.core.Vec3i
- *  net.minecraft.world.level.block.entity.BlockEntity
- *  net.minecraft.world.level.block.entity.BlockEntityType
- *  net.minecraft.world.level.block.state.BlockState
- *  net.minecraft.world.phys.Vec3
- *  org.joml.Vector3d
- *  org.joml.Vector3dc
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Redirect
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.saw;
 
 import com.zurrtum.create.content.kinetics.base.BlockBreakingKineticBlockEntity;

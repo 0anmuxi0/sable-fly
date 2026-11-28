@@ -1,27 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.sugar.Local
- *  it.unimi.dsi.fastutil.objects.ObjectArrayList
- *  net.minecraft.core.BlockPos
- *  net.minecraft.core.HolderGetter
- *  net.minecraft.core.Vec3i
- *  net.minecraft.nbt.CompoundTag
- *  net.minecraft.nbt.ListTag
- *  net.minecraft.nbt.Tag
- *  net.minecraft.world.entity.Entity
- *  net.minecraft.world.level.Level
- *  net.minecraft.world.level.block.Block
- *  net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate
- *  org.joml.Quaterniond
- *  org.joml.Vector3d
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.Unique
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Inject
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfo
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.schematics;
 
 import com.llamalad7.mixinextras.sugar.Local;

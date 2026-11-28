@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.zurrtum.create.client.catnip.levelWrappers.SchematicLevel
- *  org.joml.Quaterniond
- *  org.joml.Vector3d
- */
 package dev.ryanhcode.sable.mixinterface.compatibility.create.schematics;
 
 import java.util.List;

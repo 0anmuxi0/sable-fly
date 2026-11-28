@@ -1,15 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.zurrtum.create.content.equipment.bell.AbstractBellBlock
- *  net.minecraft.core.BlockPos
- *  net.minecraft.core.Direction
- *  net.minecraft.world.entity.player.Player
- *  net.minecraft.world.level.Level
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.gen.Invoker
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.impact;
 
 import com.zurrtum.create.content.equipment.bell.AbstractBellBlock;

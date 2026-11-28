@@ -1,26 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.zurrtum.create.content.kinetics.belt.behaviour.BeltProcessingBehaviour
- *  com.zurrtum.create.content.kinetics.belt.behaviour.DirectBeltInputBehaviour
- *  com.zurrtum.create.content.kinetics.belt.behaviour.TransportedItemStackHandlerBehaviour
- *  com.zurrtum.create.foundation.blockEntity.behaviour.BehaviourType
- *  com.zurrtum.create.foundation.blockEntity.behaviour.BlockEntityBehaviour
- *  com.zurrtum.create.foundation.blockEntity.behaviour.edgeInteraction.EdgeInteractionBehaviour
- *  com.zurrtum.create.foundation.blockEntity.behaviour.inventory.InvManipulationBehaviour
- *  net.minecraft.core.BlockPos
- *  net.minecraft.core.Vec3i
- *  net.minecraft.world.level.BlockGetter
- *  net.minecraft.world.level.Level
- *  net.minecraft.world.level.block.entity.BlockEntity
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.Shadow
- *  org.spongepowered.asm.mixin.Unique
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Inject
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.behaviour_compatibility;
 
 import com.zurrtum.create.content.kinetics.belt.behaviour.BeltProcessingBehaviour;

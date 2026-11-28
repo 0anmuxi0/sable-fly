@@ -1,32 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod
- *  com.llamalad7.mixinextras.injector.wrapoperation.Operation
- *  com.zurrtum.create.api.behaviour.movement.MovementBehaviour
- *  com.zurrtum.create.content.contraptions.behaviour.MovementContext
- *  com.zurrtum.create.content.kinetics.base.BlockBreakingMovementBehaviour
- *  dev.ryanhcode.sable.companion.math.JOMLConversion
- *  com.zurrtum.create.client.catnip.math.VecHelper
- *  net.minecraft.core.BlockPos
- *  net.minecraft.core.Position
- *  net.minecraft.core.Vec3i
- *  net.minecraft.nbt.CompoundTag
- *  net.minecraft.nbt.ListTag
- *  net.minecraft.nbt.NbtUtils
- *  net.minecraft.nbt.Tag
- *  net.minecraft.world.level.Level
- *  net.minecraft.world.level.block.state.BlockState
- *  net.minecraft.world.phys.Vec3
- *  org.joml.Vector3d
- *  org.joml.Vector3dc
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.Shadow
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Inject
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfo
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.behaviour_compatibility.block_breaking_behaviour;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;

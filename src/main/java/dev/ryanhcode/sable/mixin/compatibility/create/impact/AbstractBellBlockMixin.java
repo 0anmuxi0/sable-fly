@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.zurrtum.create.content.equipment.bell.AbstractBellBlock
- *  org.spongepowered.asm.mixin.Mixin
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.impact;
 
 import com.zurrtum.create.content.equipment.bell.AbstractBellBlock;

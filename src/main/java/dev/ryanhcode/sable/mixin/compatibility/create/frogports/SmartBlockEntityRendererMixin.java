@@ -1,19 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.sugar.Local
- *  com.zurrtum.create.foundation.blockEntity.SmartBlockEntity
- *  com.zurrtum.create.client.foundation.blockEntity.renderer.SmartBlockEntityRenderer
- *  net.minecraft.client.renderer.entity.EntityRenderDispatcher
- *  net.minecraft.world.level.block.entity.BlockEntity
- *  org.joml.Quaterniondc
- *  org.joml.Quaternionf
- *  org.joml.Quaternionfc
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Redirect
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.frogports;
 
 import com.llamalad7.mixinextras.sugar.Local;

@@ -1,35 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.injector.wrapoperation.Operation
- *  com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation
- *  com.zurrtum.create.AllSpecialTextures
- *  com.zurrtum.create.client.content.schematics.client.SchematicAndQuillHandler
- *  dev.ryanhcode.sable.companion.math.BoundingBox3d
- *  dev.ryanhcode.sable.companion.math.BoundingBox3dc
- *  dev.ryanhcode.sable.companion.math.BoundingBox3ic
- *  dev.ryanhcode.sable.companion.math.Pose3dc
- *  com.zurrtum.create.client.catnip.outliner.Outliner
- *  com.zurrtum.create.client.catnip.render.BindableTexture
- *  net.minecraft.client.Minecraft
- *  net.minecraft.client.multiplayer.ClientLevel
- *  net.minecraft.core.BlockPos
- *  net.minecraft.core.Position
- *  net.minecraft.core.Vec3i
- *  net.minecraft.world.level.Level
- *  net.minecraft.world.phys.AABB
- *  net.minecraft.world.phys.BlockHitResult
- *  net.minecraft.world.phys.Vec3
- *  org.joml.Vector3d
- *  org.joml.Vector3dc
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.Shadow
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Inject
- *  org.spongepowered.asm.mixin.injection.Redirect
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfo
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.schematics;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;

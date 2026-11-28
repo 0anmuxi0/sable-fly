@@ -1,46 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.zurrtum.create.client.flywheel.api.task.Plan
- *  com.zurrtum.create.client.flywheel.api.visual.DynamicVisual$Context
- *  com.zurrtum.create.client.flywheel.api.visual.EffectVisual
- *  com.zurrtum.create.client.flywheel.api.visualization.VisualizationContext
- *  com.zurrtum.create.client.flywheel.api.visualization.VisualizationManager
- *  com.zurrtum.create.client.flywheel.backend.BackendDebugFlags
- *  com.zurrtum.create.client.flywheel.backend.engine.LightStorage
- *  com.zurrtum.create.client.flywheel.backend.engine.indirect.StagingBuffer
- *  com.zurrtum.create.client.flywheel.backend.gl.buffer.GlBuffer
- *  com.zurrtum.create.client.flywheel.lib.instance.InstanceTypes
- *  com.zurrtum.create.client.flywheel.lib.instance.TransformedInstance
- *  com.zurrtum.create.client.flywheel.lib.task.SimplePlan
- *  com.zurrtum.create.client.flywheel.lib.task.functional.RunnableWithContext$Ignored
- *  com.zurrtum.create.client.flywheel.lib.visual.SimpleDynamicVisual
- *  com.zurrtum.create.client.flywheel.lib.visual.component.HitboxComponent
- *  com.zurrtum.create.client.flywheel.lib.visual.util.InstanceRecycler
- *  it.unimi.dsi.fastutil.ints.Int2ObjectMap
- *  it.unimi.dsi.fastutil.ints.Int2ObjectMap$Entry
- *  it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap
- *  it.unimi.dsi.fastutil.ints.IntArrayList
- *  it.unimi.dsi.fastutil.longs.Long2IntMap
- *  it.unimi.dsi.fastutil.longs.Long2IntMap$Entry
- *  it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap
- *  it.unimi.dsi.fastutil.longs.LongCollection
- *  it.unimi.dsi.fastutil.longs.LongIterator
- *  it.unimi.dsi.fastutil.longs.LongOpenHashSet
- *  it.unimi.dsi.fastutil.longs.LongSet
- *  it.unimi.dsi.fastutil.objects.ObjectIterator
- *  it.unimi.dsi.fastutil.objects.ObjectSet
- *  net.minecraft.client.Minecraft
- *  net.minecraft.client.multiplayer.ClientLevel
- *  net.minecraft.core.SectionPos
- *  net.minecraft.core.Vec3i
- *  net.minecraft.world.level.ChunkPos
- *  net.minecraft.world.level.Level
- *  net.minecraft.world.level.LevelAccessor
- *  org.jetbrains.annotations.Nullable
- *  org.lwjgl.system.MemoryUtil
- */
 package dev.ryanhcode.sable.compatibility.flywheel;
 
 import com.zurrtum.create.client.flywheel.api.task.Plan;
@@ -63,7 +20,6 @@ import dev.ryanhcode.sable.ActiveSableCompanion;
 import dev.ryanhcode.sable.Sable;
 import dev.ryanhcode.sable.api.sublevel.ClientSubLevelContainer;
 import dev.ryanhcode.sable.api.sublevel.SubLevelContainer;
-import dev.ryanhcode.sable.compatibility.flywheel.SableLightLut;
 import dev.ryanhcode.sable.mixin.compatibility.flywheel.LightStorageAccessor;
 import dev.ryanhcode.sable.sublevel.ClientSubLevel;
 import dev.ryanhcode.sable.sublevel.SubLevel;
@@ -112,6 +68,7 @@ extends LightStorage {
         return new DebugVisual(ctx, partialTick);
     }
 
+    @Override
     public <C> Plan<C> createFramePlan() {
         return SimplePlan.of((RunnableWithContext.Ignored[])new RunnableWithContext.Ignored[]{() -> {
             if (BackendDebugFlags.LIGHT_STORAGE_VIEW != this.isDebugOn) {

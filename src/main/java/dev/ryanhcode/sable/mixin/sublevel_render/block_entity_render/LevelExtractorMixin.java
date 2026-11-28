@@ -93,9 +93,8 @@ public class LevelExtractorMixin implements SubLevelBlockEntityRenderExtension {
                                  if (renderState != null) {
                                     Vector3d physicalCenter = subLevel.renderPose(partialTick)
                                        .transformPosition(new Vector3d(blockPos.getX() + 0.5, blockPos.getY() + 0.5, blockPos.getZ() + 0.5));
-                                    renderState.lightCoords = LightCoordsUtil.getLightCoords(
-                                       level, BlockPos.containing(physicalCenter.x, physicalCenter.y, physicalCenter.z)
-                                    );
+                                    int lightCoords = LightCoordsUtil.getLightCoords(level, blockPos);
+                                    renderState.lightCoords = subLevel.scaleLightColor(lightCoords);
                                     levelRenderState.blockEntityRenderStates.add(renderState);
                                     ((BlockEntityTransformsHolder)this.levelRenderer)
                                        .sable$getBlockEntityTransforms()

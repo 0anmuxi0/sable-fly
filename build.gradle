@@ -24,6 +24,7 @@ dependencies {
     runtimeOnly "at.yawk.lz4:lz4-java:1.11.0"
     compileOnly "com.electronwill.night-config:core:3.6.7"
     compileOnly "maven.modrinth:scalablelux:0.1.6+fabric.c25518a"
+    compileOnly "maven.modrinth:sodium:mc26.3-0.9.3-alpha.1-fabric"
 
     // 本地预构建依赖（无法从公共仓库获取）
 
@@ -72,5 +73,5 @@ processResources {
 
 tasks.named('jar') {
     dependsOn 'processResources'
-    archiveFileName = "sable-fly.${project.version}-1-fabric+mc${project.minecraft_version}.jar"
+    archiveFileName = "sable-fly.${project.version}-fabric+mc${project.minecraft_version}.jar"
 }

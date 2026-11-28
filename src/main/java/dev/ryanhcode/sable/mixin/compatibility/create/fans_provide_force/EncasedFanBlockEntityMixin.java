@@ -1,18 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.zurrtum.create.content.kinetics.base.KineticBlockEntity
- *  com.zurrtum.create.content.kinetics.fan.EncasedFanBlock
- *  com.zurrtum.create.content.kinetics.fan.EncasedFanBlockEntity
- *  net.minecraft.core.BlockPos
- *  net.minecraft.core.Direction
- *  net.minecraft.world.level.block.entity.BlockEntityType
- *  net.minecraft.world.level.block.state.BlockState
- *  net.minecraft.world.level.block.state.properties.Property
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.Unique
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.fans_provide_force;
 
 import com.zurrtum.create.content.kinetics.base.KineticBlockEntity;

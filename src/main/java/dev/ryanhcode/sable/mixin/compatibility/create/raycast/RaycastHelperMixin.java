@@ -1,24 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.sugar.Local
- *  com.zurrtum.create.client.foundation.utility.RaycastHelper
- *  com.zurrtum.create.client.foundation.utility.RaycastHelper$PredicateTraceResult
- *  dev.ryanhcode.sable.companion.math.JOMLConversion
- *  net.minecraft.core.BlockPos
- *  net.minecraft.core.Position
- *  net.minecraft.world.entity.Entity
- *  net.minecraft.world.entity.player.Player
- *  net.minecraft.world.phys.Vec3
- *  org.joml.Vector3d
- *  org.joml.Vector3dc
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Inject
- *  org.spongepowered.asm.mixin.injection.Redirect
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.raycast;
 
 import com.llamalad7.mixinextras.sugar.Local;

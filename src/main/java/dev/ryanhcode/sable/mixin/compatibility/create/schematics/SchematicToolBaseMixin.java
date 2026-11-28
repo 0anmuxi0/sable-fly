@@ -1,27 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.injector.wrapoperation.Operation
- *  com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation
- *  com.llamalad7.mixinextras.sugar.Local
- *  com.zurrtum.create.client.content.schematics.client.SchematicTransformation
- *  com.zurrtum.create.client.content.schematics.client.tools.SchematicToolBase
- *  com.zurrtum.create.client.foundation.utility.RaycastHelper
- *  com.zurrtum.create.client.foundation.utility.RaycastHelper$PredicateTraceResult
- *  dev.ryanhcode.sable.companion.math.Pose3dc
- *  net.minecraft.client.player.LocalPlayer
- *  net.minecraft.core.BlockPos
- *  net.minecraft.core.Position
- *  net.minecraft.core.Vec3i
- *  net.minecraft.world.entity.player.Player
- *  net.minecraft.world.phys.Vec3
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.Shadow
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Inject
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfo
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.schematics;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;

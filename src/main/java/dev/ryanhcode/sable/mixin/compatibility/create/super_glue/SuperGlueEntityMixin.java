@@ -1,19 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.google.common.collect.Lists
- *  com.zurrtum.create.content.contraptions.glue.SuperGlueEntity
- *  net.minecraft.util.AbortableIterationConsumer$Continuation
- *  net.minecraft.world.entity.Entity
- *  net.minecraft.world.level.Level
- *  net.minecraft.world.level.entity.EntityTypeTest
- *  net.minecraft.world.level.entity.LevelEntityGetter
- *  net.minecraft.world.phys.AABB
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Redirect
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.super_glue;
 
 import com.google.common.collect.Lists;

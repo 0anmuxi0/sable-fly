@@ -1,26 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.sugar.Local
- *  com.llamalad7.mixinextras.sugar.ref.LocalRef
- *  com.zurrtum.create.content.kinetics.fan.AirFlowParticle
- *  com.zurrtum.create.content.kinetics.fan.IAirCurrentSource
- *  net.minecraft.client.multiplayer.ClientLevel
- *  net.minecraft.client.particle.SimpleAnimatedParticle
- *  net.minecraft.client.particle.SpriteSet
- *  net.minecraft.core.Vec3i
- *  net.minecraft.world.phys.AABB
- *  net.minecraft.world.phys.Vec3
- *  org.spongepowered.asm.mixin.Final
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.Shadow
- *  org.spongepowered.asm.mixin.Unique
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Inject
- *  org.spongepowered.asm.mixin.injection.Redirect
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfo
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.particles;
 
 import com.llamalad7.mixinextras.sugar.Local;

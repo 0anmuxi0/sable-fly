@@ -1,14 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.mojang.blaze3d.vertex.PoseStack
- *  com.mojang.blaze3d.vertex.VertexConsumer
- *  com.zurrtum.create.content.kinetics.chainConveyor.ChainConveyorShape
- *  net.minecraft.core.BlockPos
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.gen.Invoker
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.frogports;
 
 import com.mojang.blaze3d.vertex.PoseStack;

@@ -11,7 +11,8 @@
     ],
     "mixins": [
         "assembly.LevelChunkMixin",
-        "assembly.LevelMixin"
+        "assembly.LevelMixin",
+        "entities_stick_sublevels.effects.LivingEntityMixin"
     ],
     "injectors": {
         "defaultRequire": 1

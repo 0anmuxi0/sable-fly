@@ -1,28 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.sugar.Local
- *  com.mojang.blaze3d.vertex.PoseStack
- *  com.mojang.blaze3d.vertex.VertexConsumer
- *  com.zurrtum.create.content.kinetics.chainConveyor.ChainConveyorInteractionHandler
- *  com.zurrtum.create.content.kinetics.chainConveyor.ChainConveyorShape
- *  dev.ryanhcode.sable.companion.math.Pose3dc
- *  net.minecraft.client.Minecraft
- *  net.minecraft.client.renderer.MultiBufferSource
- *  net.minecraft.client.renderer.RenderType
- *  net.minecraft.core.BlockPos
- *  net.minecraft.core.Position
- *  net.minecraft.core.Vec3i
- *  net.minecraft.world.level.Level
- *  net.minecraft.world.phys.Vec3
- *  org.joml.Quaternionf
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.Overwrite
- *  org.spongepowered.asm.mixin.Shadow
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Redirect
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.frogports;
 
 import com.llamalad7.mixinextras.sugar.Local;

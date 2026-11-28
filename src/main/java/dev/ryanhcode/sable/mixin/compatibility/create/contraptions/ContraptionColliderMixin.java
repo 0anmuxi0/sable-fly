@@ -1,27 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.sugar.Local
- *  com.llamalad7.mixinextras.sugar.Share
- *  com.llamalad7.mixinextras.sugar.ref.LocalRef
- *  com.zurrtum.create.content.contraptions.AbstractContraptionEntity
- *  com.zurrtum.create.content.contraptions.AbstractContraptionEntity$ContraptionRotationState
- *  com.zurrtum.create.content.contraptions.ContraptionCollider
- *  com.zurrtum.create.foundation.collision.Matrix3d
- *  dev.ryanhcode.sable.companion.math.BoundingBox3d
- *  dev.ryanhcode.sable.companion.math.Pose3d
- *  dev.ryanhcode.sable.companion.math.Pose3dc
- *  net.minecraft.world.entity.Entity
- *  net.minecraft.world.phys.AABB
- *  net.minecraft.world.phys.Vec3
- *  org.joml.Matrix3d
- *  org.joml.Quaterniondc
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.Unique
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Redirect
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.contraptions;
 
 import com.llamalad7.mixinextras.sugar.Local;

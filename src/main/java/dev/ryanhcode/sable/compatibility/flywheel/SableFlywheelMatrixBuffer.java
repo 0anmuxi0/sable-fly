@@ -1,6 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- */
 package dev.ryanhcode.sable.compatibility.flywheel;
 
 public class SableFlywheelMatrixBuffer {

@@ -24,6 +24,9 @@ public class EntityFluidInteractionMixin {
    @Unique
    private final Map<TagKey<Fluid>, SubLevelFluidHelper.Found> sable$subLevelCurrents = new HashMap<>();
 
+   // [L-5] 与 Create-Fly com.zurrtum.create.mixin.EntityMixin（及 client/mixin/EntityMixin）同时作用于 Entity#move，
+   //       @WrapOperation 链顺序敏感；require=1 以便 Create-Fly 改签名时立即暴露而非静默退化。
+   //       Create-Fly 升级时重点回归：子关卡内实体碰撞 / 坐骑移动 / 游泳推流。
    @Inject(require = 0, method = {"update(Lnet/minecraft/world/entity/Entity;Z)Z"},
       at = {@At("HEAD")}
    )

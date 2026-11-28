@@ -1,19 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.zurrtum.create.content.contraptions.actors.AttachedActorBlock
- *  com.zurrtum.create.content.contraptions.actors.harvester.HarvesterBlock
- *  com.zurrtum.create.content.contraptions.actors.harvester.HarvesterBlockEntity
- *  com.zurrtum.create.foundation.block.IBE
- *  net.minecraft.world.level.Level
- *  net.minecraft.world.level.block.entity.BlockEntity
- *  net.minecraft.world.level.block.entity.BlockEntityTicker
- *  net.minecraft.world.level.block.entity.BlockEntityType
- *  net.minecraft.world.level.block.state.BlockBehaviour$Properties
- *  net.minecraft.world.level.block.state.BlockState
- *  org.spongepowered.asm.mixin.Mixin
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.behaviour_compatibility.harvester_block_entity;
 
 import com.zurrtum.create.content.contraptions.actors.AttachedActorBlock;

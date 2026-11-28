@@ -82,6 +82,14 @@ public final class SubLevelBatchedTerrainRenderer {
       return SableClientConfig.SUB_LEVEL_BATCHED_SECTIONS.get();
    }
 
+   /**
+    * @return The sub-level draw lists built for the current frame. Only populated while batched rendering is
+    * enabled; the returned list is the live frame buffer and must not be retained across frames.
+    */
+   public static List<ChunkSectionsToRender> getFrameGroups() {
+      return FRAME_GROUPS;
+   }
+
    public static boolean isSectionBatchable(SectionRenderDispatcher dispatcher, RenderSection renderSection) {
       if (dispatcher != null && renderSection != null) {
          SectionMesh mesh = renderSection.getSectionMesh();

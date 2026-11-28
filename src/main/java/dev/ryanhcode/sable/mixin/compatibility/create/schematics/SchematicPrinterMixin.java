@@ -1,32 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.injector.wrapoperation.Operation
- *  com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation
- *  com.llamalad7.mixinextras.sugar.Local
- *  com.zurrtum.create.content.contraptions.StructureTransform
- *  com.zurrtum.create.content.schematics.SchematicPrinter
- *  dev.ryanhcode.sable.companion.math.JOMLConversion
- *  com.zurrtum.create.client.catnip.levelWrappers.SchematicLevel
- *  net.minecraft.core.BlockPos
- *  net.minecraft.core.Position
- *  net.minecraft.util.RandomSource
- *  net.minecraft.world.item.ItemStack
- *  net.minecraft.world.level.Level
- *  net.minecraft.world.level.ServerLevelAccessor
- *  net.minecraft.world.level.block.Rotation
- *  net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings
- *  net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate
- *  net.minecraft.world.phys.Vec3
- *  org.joml.Vector3d
- *  org.joml.Vector3dc
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.Shadow
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Inject
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfo
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.schematics;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;

@@ -1,18 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  dev.ryanhcode.sable.companion.math.JOMLConversion
- *  com.zurrtum.create.client.catnip.placement.PlacementClient
- *  net.minecraft.client.Minecraft
- *  net.minecraft.core.Vec3i
- *  net.minecraft.world.level.Level
- *  net.minecraft.world.phys.Vec3
- *  org.joml.Vector3dc
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Redirect
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.render_fixes;
 
 import dev.ryanhcode.sable.Sable;

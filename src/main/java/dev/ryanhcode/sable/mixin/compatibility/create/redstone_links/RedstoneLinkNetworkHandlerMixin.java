@@ -1,21 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.sugar.Local
- *  com.zurrtum.create.content.redstone.link.IRedstoneLinkable
- *  com.zurrtum.create.content.redstone.link.RedstoneLinkNetworkHandler
- *  com.zurrtum.create.infrastructure.config.AllConfigs
- *  dev.ryanhcode.sable.companion.math.JOMLConversion
- *  net.minecraft.core.Vec3i
- *  net.minecraft.world.level.Level
- *  net.minecraft.world.level.LevelAccessor
- *  org.joml.Vector3d
- *  org.joml.Vector3dc
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Redirect
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.redstone_links;
 
 import com.llamalad7.mixinextras.sugar.Local;

@@ -1,22 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.zurrtum.create.content.logistics.packagePort.PackagePortTargetSelectionHandler
- *  com.zurrtum.create.infrastructure.config.AllConfigs
- *  dev.ryanhcode.sable.companion.math.JOMLConversion
- *  net.minecraft.client.Minecraft
- *  net.minecraft.client.player.LocalPlayer
- *  net.minecraft.core.BlockPos
- *  net.minecraft.core.Position
- *  net.minecraft.core.Vec3i
- *  net.minecraft.world.level.Level
- *  net.minecraft.world.phys.Vec3
- *  org.joml.Vector3d
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.Overwrite
- *  org.spongepowered.asm.mixin.Shadow
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.frogports;
 
 import com.zurrtum.create.client.content.logistics.packagePort.PackagePortTargetSelectionHandler;

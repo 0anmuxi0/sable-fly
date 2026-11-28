@@ -1,15 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.zurrtum.create.content.redstone.displayLink.DisplayLinkBlock
- *  com.zurrtum.create.content.redstone.displayLink.DisplayLinkBlockEntity
- *  net.minecraft.core.BlockPos
- *  net.minecraft.server.level.ServerLevel
- *  net.minecraft.world.level.block.entity.BlockEntity
- *  net.minecraft.world.level.block.state.BlockState
- *  org.spongepowered.asm.mixin.Mixin
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.display_link;
 
 import com.zurrtum.create.content.redstone.displayLink.DisplayLinkBlock;

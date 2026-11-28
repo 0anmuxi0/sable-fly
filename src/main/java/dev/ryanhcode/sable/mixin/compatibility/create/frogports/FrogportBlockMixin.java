@@ -1,18 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.injector.wrapoperation.Operation
- *  com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation
- *  com.llamalad7.mixinextras.sugar.Local
- *  com.zurrtum.create.content.logistics.packagePort.frogport.FrogportBlock
- *  com.zurrtum.create.content.logistics.packagePort.frogport.FrogportBlockEntity
- *  net.minecraft.world.entity.LivingEntity
- *  net.minecraft.world.level.block.entity.BlockEntity
- *  net.minecraft.world.phys.Vec3
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.frogports;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;

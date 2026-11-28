@@ -1,15 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.zurrtum.create.content.contraptions.glue.SuperGlueRemovalPacket
- *  net.minecraft.core.Position
- *  net.minecraft.server.level.ServerPlayer
- *  net.minecraft.world.phys.Vec3
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Redirect
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.super_glue;
 
 import com.zurrtum.create.infrastructure.packet.c2s.SuperGlueRemovalPacket;

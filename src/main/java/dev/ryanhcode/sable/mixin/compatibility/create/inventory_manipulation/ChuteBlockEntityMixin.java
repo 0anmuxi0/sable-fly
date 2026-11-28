@@ -1,23 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod
- *  com.llamalad7.mixinextras.injector.wrapoperation.Operation
- *  com.zurrtum.create.content.logistics.chute.ChuteBlockEntity
- *  com.zurrtum.create.foundation.blockEntity.SmartBlockEntity
- *  net.minecraft.core.BlockPos
- *  net.minecraft.core.Direction
- *  net.minecraft.core.Vec3i
- *  net.minecraft.world.level.Level
- *  net.minecraft.world.level.block.entity.BlockEntityType
- *  net.minecraft.world.level.block.state.BlockState
- *  net.neoforged.neoforge.capabilities.Capabilities$ItemHandler
- *  net.neoforged.neoforge.items.Container
- *  org.joml.Vector3d
- *  org.joml.Vector3dc
- *  org.spongepowered.asm.mixin.Mixin
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.inventory_manipulation;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;

@@ -1,20 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.injector.wrapoperation.Operation
- *  com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation
- *  com.llamalad7.mixinextras.sugar.Local
- *  com.zurrtum.create.content.contraptions.actors.harvester.HarvesterBlockEntity
- *  com.zurrtum.create.content.contraptions.actors.harvester.HarvesterRenderer
- *  com.zurrtum.create.client.catnip.math.AngleHelper
- *  com.zurrtum.create.client.catnip.render.SuperByteBuffer
- *  net.minecraft.core.Direction
- *  net.minecraft.world.level.Level
- *  net.minecraft.world.phys.Vec3
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.behaviour_compatibility.harvester_block_entity;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;

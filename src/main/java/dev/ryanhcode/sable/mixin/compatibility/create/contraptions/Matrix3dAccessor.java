@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.zurrtum.create.foundation.collision.Matrix3d
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.gen.Accessor
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.contraptions;
 
 import com.zurrtum.create.foundation.collision.Matrix3d;

@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  it.unimi.dsi.fastutil.ints.IntArrayList
- *  net.minecraft.core.SectionPos
- *  org.jetbrains.annotations.Nullable
- */
 package dev.ryanhcode.sable.compatibility.flywheel;
 
 import it.unimi.dsi.fastutil.ints.IntArrayList;

@@ -1,22 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.injector.wrapoperation.Operation
- *  com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation
- *  com.zurrtum.create.content.trains.graph.TrackGraphBounds
- *  com.zurrtum.create.content.trains.graph.TrackGraphVisualizer
- *  dev.ryanhcode.sable.companion.math.BoundingBox3d
- *  dev.ryanhcode.sable.companion.math.Pose3dc
- *  net.minecraft.client.Minecraft
- *  net.minecraft.client.multiplayer.ClientLevel
- *  net.minecraft.core.Position
- *  net.minecraft.world.level.Level
- *  net.minecraft.world.phys.AABB
- *  net.minecraft.world.phys.Vec3
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.tracks;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;

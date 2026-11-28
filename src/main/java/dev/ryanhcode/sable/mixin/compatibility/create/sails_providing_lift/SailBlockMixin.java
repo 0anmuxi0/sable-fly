@@ -1,18 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.zurrtum.create.content.contraptions.bearing.SailBlock
- *  dev.ryanhcode.sable.companion.math.JOMLConversion
- *  net.minecraft.core.Direction
- *  net.minecraft.world.level.BlockGetter
- *  net.minecraft.world.level.block.state.BlockState
- *  net.minecraft.world.level.block.state.properties.BlockStateProperties
- *  net.minecraft.world.level.block.state.properties.Property
- *  org.jetbrains.annotations.NotNull
- *  org.joml.Vector3dc
- *  org.spongepowered.asm.mixin.Mixin
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.sails_providing_lift;
 
 import com.zurrtum.create.content.contraptions.bearing.SailBlock;

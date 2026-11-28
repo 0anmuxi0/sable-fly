@@ -1,14 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.zurrtum.create.content.logistics.stockTicker.StockTickerInteractionHandler
- *  net.minecraft.core.BlockPos
- *  net.minecraft.world.entity.Entity
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Redirect
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.stock_ticker;
 
 import com.zurrtum.create.content.logistics.stockTicker.StockTickerInteractionHandler;

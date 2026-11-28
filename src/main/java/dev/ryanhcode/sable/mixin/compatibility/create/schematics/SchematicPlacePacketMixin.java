@@ -1,50 +1,8 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.llamalad7.mixinextras.sugar.Local
- *  com.zurrtum.create.AllDataComponents
- *  com.zurrtum.create.content.contraptions.StructureTransform
- *  com.zurrtum.create.content.schematics.SchematicItem
- *  com.zurrtum.create.content.schematics.SchematicPrinter
- *  com.zurrtum.create.infrastructure.packet.c2s.SchematicPlacePacket
- *  com.zurrtum.create.client.foundation.utility.BlockHelper
- *  dev.ryanhcode.sable.companion.math.Pose3d
- *  it.unimi.dsi.fastutil.Function
- *  it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap
- *  com.zurrtum.create.client.catnip.levelWrappers.SchematicLevel
- *  net.minecraft.ChatFormatting
- *  net.minecraft.core.BlockPos
- *  net.minecraft.core.Direction$Axis
- *  net.minecraft.core.Vec3i
- *  net.minecraft.nbt.CompoundTag
- *  net.minecraft.network.chat.Component
- *  net.minecraft.server.level.ServerLevel
- *  net.minecraft.server.level.ServerPlayer
- *  net.minecraft.world.entity.Entity
- *  net.minecraft.world.item.ItemStack
- *  net.minecraft.world.level.ChunkPos
- *  net.minecraft.world.level.Level
- *  net.minecraft.world.level.block.Mirror
- *  net.minecraft.world.level.block.entity.BlockEntity
- *  net.minecraft.world.level.block.state.BlockState
- *  net.minecraft.world.level.levelgen.structure.BoundingBox
- *  net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings
- *  org.joml.Quaterniondc
- *  org.joml.Vector3d
- *  org.joml.Vector3dc
- *  org.spongepowered.asm.mixin.Final
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.Shadow
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.At$Shift
- *  org.spongepowered.asm.mixin.injection.Inject
- *  org.spongepowered.asm.mixin.injection.callback.CallbackInfo
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.schematics;
 
 import com.llamalad7.mixinextras.sugar.Local;
 import com.zurrtum.create.AllDataComponents;
+import com.zurrtum.create.AllHandle;
 import com.zurrtum.create.content.contraptions.StructureTransform;
 import com.zurrtum.create.content.schematics.SchematicItem;
 import com.zurrtum.create.content.schematics.SchematicPrinter;
@@ -74,7 +32,7 @@ import net.minecraft.core.Vec3i;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.network.protocol.game.ServerGamePacketListener;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
@@ -88,38 +46,32 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlac
 import org.joml.Quaterniondc;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
-import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(value={SchematicPlacePacket.class})
+@Mixin(AllHandle.class)
 public class SchematicPlacePacketMixin {
-    @Shadow
-    @Final
-    private ItemStack stack;
-
-    @Inject(require = 0, method={"handle"}, at={@At(value="INVOKE", target="Lcom/zurrtum/create/content/schematics/SchematicPrinter;loadSchematic(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/Level;Z)V", shift=At.Shift.AFTER)}, cancellable=true)
-    private void sable$preHandle(ServerGamePacketListener listener, CallbackInfo ci, @Local ServerPlayer player, @Local SchematicPrinter printer) {
+    @Inject(require = 0, method={"onSchematicPlace"}, at={@At(value="INVOKE", target="Lcom/zurrtum/create/content/schematics/SchematicPrinter;loadSchematic(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/Level;Z)V", shift=At.Shift.AFTER)}, cancellable=true)
+    private static void sable$preHandle(ServerGamePacketListenerImpl listener, SchematicPlacePacket packet, CallbackInfo ci, @Local ServerPlayer player, @Local SchematicPrinter printer) {
         SchematicLevel schematicLevel;
-        Mirror mirror = (Mirror)this.stack.get(AllDataComponents.SCHEMATIC_MIRROR);
+        Mirror mirror = (Mirror)packet.stack().get(AllDataComponents.SCHEMATIC_MIRROR);
         if (mirror != null && mirror != Mirror.NONE && !((SchematicLevelExtension)(schematicLevel = ((SchematicPrinterExtension)printer).sable$getSchematicLevel())).sable$getSubLevels().isEmpty()) {
             player.sendSystemMessage((Component)Component.translatable((String)"schematic.sable.mirror_not_supported").withStyle(ChatFormatting.RED));
             ci.cancel();
         }
     }
 
-    @Inject(require = 0, method={"handle"}, at={@At(value="INVOKE", target="Lcom/zurrtum/create/infrastructure/config/AllConfigs;server()Lcom/zurrtum/create/infrastructure/config/CServer;")})
-    private void sable$handle(ServerGamePacketListener listener, CallbackInfo ci, @Local ServerPlayer player, @Local Level level, @Local SchematicPrinter printer) {
+    @Inject(require = 0, method={"onSchematicPlace"}, at={@At(value="INVOKE", target="Lcom/zurrtum/create/infrastructure/config/AllConfigs;server()Lcom/zurrtum/create/infrastructure/config/CServer;")})
+    private static void sable$handle(ServerGamePacketListenerImpl listener, SchematicPlacePacket packet, CallbackInfo ci, @Local ServerPlayer player, @Local Level level, @Local SchematicPrinter printer) {
         SubLevelContainer container = SubLevelContainer.getContainer(level);
         SubLevelPhysicsSystem physicsSystem = ((ServerSubLevelContainer)container).physicsSystem();
         SchematicLevel schematicLevel = ((SchematicPrinterExtension)printer).sable$getSchematicLevel();
         List<SchematicLevelExtension.SchematicSubLevel> subLevels = ((SchematicLevelExtension)schematicLevel).sable$getSubLevels();
         BlockPos minPos = printer.getAnchor();
         SubLevelSchematicSerializationContext context = new SubLevelSchematicSerializationContext(SubLevelSchematicSerializationContext.Type.PLACE, null);
-        StructurePlaceSettings settings = SchematicItem.getSettings((ItemStack)this.stack, (!player.canUseGameMasterBlocks() ? 1 : 0) != 0);
+        StructurePlaceSettings settings = SchematicItem.getSettings((ItemStack)packet.stack(), (!player.canUseGameMasterBlocks() ? 1 : 0) != 0);
         StructureTransform transform = new StructureTransform(settings.getRotationPivot(), Direction.Axis.Y, settings.getRotation(), settings.getMirror());
         context.setSetupTransform((Function<BlockPos, BlockPos>)((Function)block -> transform.apply((BlockPos)block)));
         context.setPlaceTransform((Function<BlockPos, BlockPos>)((Function)block -> ((BlockPos)block).offset((Vec3i)minPos)));
@@ -174,8 +126,8 @@ public class SchematicPlacePacketMixin {
         }
     }
 
-    @Inject(require = 0, method={"handle"}, at={@At(value="TAIL")})
-    private void sable$postHandle(ServerGamePacketListener listener, CallbackInfo ci) {
+    @Inject(require = 0, method={"onSchematicPlace"}, at={@At(value="TAIL")})
+    private static void sable$postHandle(ServerGamePacketListenerImpl listener, SchematicPlacePacket packet, CallbackInfo ci) {
         SubLevelSchematicSerializationContext.setCurrentContext(null);
     }
 }

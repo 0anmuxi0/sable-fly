@@ -1,6 +1,4 @@
 /*
- * Decompiled with CFR 0.152.
- * 
  * Sable-Fly 26.3 移植说明：Create 26.3 中 renderChains 已改名为 getChainsRenderState，
  * 其中仍存在 Vec3.closerThan(Position, double) 调用，故仅更新注入方法名。
  */

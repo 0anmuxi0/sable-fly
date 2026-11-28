@@ -1,19 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.zurrtum.create.content.contraptions.AbstractContraptionEntity
- *  com.zurrtum.create.content.contraptions.ContraptionHandlerClient
- *  net.minecraft.client.Minecraft
- *  net.minecraft.core.Position
- *  net.minecraft.world.entity.Entity
- *  net.minecraft.world.level.Level
- *  net.minecraft.world.phys.AABB
- *  net.minecraft.world.phys.Vec3
- *  org.spongepowered.asm.mixin.Mixin
- *  org.spongepowered.asm.mixin.injection.At
- *  org.spongepowered.asm.mixin.injection.Redirect
- */
 package dev.ryanhcode.sable.mixin.compatibility.create.contraptions;
 
 import com.zurrtum.create.content.contraptions.AbstractContraptionEntity;
