@@ -7,6 +7,35 @@ import net.neoforged.neoforge.common.ModConfigSpec.DoubleValue;
 import net.neoforged.neoforge.common.ModConfigSpec.IntValue;
 
 public final class SableConfig {
+   /**
+    * Reads a boolean config value safely: returns the fallback when the config spec has not
+    * been loaded (Forge Config API Port absent, or a server tick racing the config load).
+    * Prevents the IllegalStateException thrown by ConfigValue.get() on an unloaded spec.
+    */
+   public static boolean safeGet(BooleanValue value, boolean fallback) {
+      try {
+         return SPEC.isLoaded() ? value.get() : fallback;
+      } catch (IllegalStateException | NullPointerException e) {
+         return fallback;
+      }
+   }
+
+   public static double safeGet(DoubleValue value, double fallback) {
+      try {
+         return SPEC.isLoaded() ? value.get() : fallback;
+      } catch (IllegalStateException | NullPointerException e) {
+         return fallback;
+      }
+   }
+
+   public static int safeGet(IntValue value, int fallback) {
+      try {
+         return SPEC.isLoaded() ? value.get() : fallback;
+      } catch (IllegalStateException | NullPointerException e) {
+         return fallback;
+      }
+   }
+
    public static final ModConfigSpec SPEC;
    public static final BooleanValue SUB_LEVEL_SPLITTING;
    public static final IntValue SUB_LEVEL_SPLITTING_HEATMAP_STEPS_PER_TICK;
@@ -53,7 +82,7 @@ public final class SableConfig {
          )
          .define("disable_udp_pipeline", false);
       ATTEMPT_UDP_NETWORKING = builder.comment("If Sable should attempt to authenticate with clients and send them sub-level movement data over UDP")
-         .define("attempt_udp_networking", true);
+         .define("attempt_udp_networking", false);
       SUB_LEVEL_SAVING_LOG_MESSAGE = builder.comment("If Sable should log when saving sub-levels for a dimension.")
          .define("sub_level_saving_log_message", true);
       VERBOSE_SERIALIZATION_LOGGING = builder.comment(

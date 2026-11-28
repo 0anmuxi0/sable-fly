@@ -24,7 +24,6 @@ dependencies {
     compileOnly "maven.modrinth:scalablelux:0.1.6+fabric.c25518a"
 
     // 本地预构建依赖（无法从公共仓库获取）
-    compileOnly files("libs/sable-fabric-26.2-3.0.0.jar")
     implementation files("libs/ForgeConfigAPIPort-v26.2.1-mc26.2.x-Fabric.jar")
     runtimeOnly "org.apache.maven:maven-artifact:3.8.5"
     runtimeOnly "at.yawk.lz4:lz4-java:1.11.0"
@@ -72,5 +71,5 @@ processResources {
 
 tasks.named('jar') {
     dependsOn 'processResources'
-    archiveFileName = "sable-fly.${project.version}-1-fabric+mc${project.minecraft_version}.jar"
+    archiveFileName = "sable-fly.${project.version}-fabric+mc${project.minecraft_version}.jar"
 }

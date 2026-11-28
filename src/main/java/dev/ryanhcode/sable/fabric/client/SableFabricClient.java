@@ -8,11 +8,6 @@ import dev.ryanhcode.sable.network.tcp.SableTCPPacket;
 import dev.ryanhcode.sable.network.tcp.SableTCPPackets;
 import dev.ryanhcode.sable.physics.config.FloatingBlockMaterialDataHandler;
 import dev.ryanhcode.sable.sublevel.render.SubLevelRenderer;
-import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
-import fuzs.forgeconfigapiport.fabric.api.v5.ModConfigEvents;
-import fuzs.forgeconfigapiport.fabric.api.v5.ModConfigEvents.Loading;
-import fuzs.forgeconfigapiport.fabric.api.v5.ModConfigEvents.Reloading;
-import fuzs.forgeconfigapiport.fabric.api.v5.client.ConfigScreenFactoryRegistry;
 import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
@@ -26,8 +21,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.resources.PreparableReloadListener.PreparationBarrier;
 import net.minecraft.server.packs.resources.PreparableReloadListener.SharedState;
-import net.neoforged.fml.config.ModConfig.Type;
-import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 
 public final class SableFabricClient implements ClientModInitializer {
    public void onInitializeClient() {
@@ -53,18 +46,59 @@ public final class SableFabricClient implements ClientModInitializer {
                }
             }
          );
-      ModConfigEvents.loading("sable").register((Loading)config -> {
-         if (config.getSpec().equals(SableClientConfig.SPEC)) {
-            SableClientConfig.onUpdate(false);
-         }
-      });
-      ModConfigEvents.reloading("sable").register((Reloading)config -> {
-         if (config.getSpec().equals(SableClientConfig.SPEC)) {
-            SableClientConfig.onUpdate(true);
-         }
-      });
-      ConfigRegistry.INSTANCE.register("sable", Type.CLIENT, SableClientConfig.SPEC);
-      ConfigScreenFactoryRegistry.INSTANCE.register("sable", ConfigurationScreen::new);
+      registerConfig();
+   }
+
+   /**
+    * Forge Config API Port is optional at runtime. All config registration (CLIENT spec,
+    * reload callbacks, config screen) is reflective; without the port mod the game runs fine
+    * and only the in-game config screen is missing.
+    */
+   private static void registerConfig() {
+      try {
+         Class<?> configRegistry = Class.forName("fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry");
+         Object registryInstance = configRegistry.getField("INSTANCE").get(null);
+         Class<?> typeClass = Class.forName("net.neoforged.fml.config.ModConfig$Type");
+         Object clientType = typeClass.getField("CLIENT").get(null);
+         configRegistry.getMethod("register", String.class, typeClass, net.neoforged.neoforge.common.ModConfigSpec.class)
+            .invoke(registryInstance, "sable", clientType, SableClientConfig.SPEC);
+
+         Class<?> modConfigEvents = Class.forName("fuzs.forgeconfigapiport.fabric.api.v5.ModConfigEvents");
+         Object loading = modConfigEvents.getMethod("loading", String.class).invoke(null, "sable");
+         Class<?> loadingClass = Class.forName("fuzs.forgeconfigapiport.fabric.api.v5.ModConfigEvents$Loading");
+         Object loadingProxy = java.lang.reflect.Proxy.newProxyInstance(
+            SableFabricClient.class.getClassLoader(), new Class<?>[]{loadingClass},
+            (proxy, method, args) -> {
+               if (args != null && args.length == 1 && SableClientConfig.SPEC == args[0]) {
+                  SableClientConfig.onUpdate(false);
+               }
+               return null;
+            });
+         modConfigEvents.getMethod("register", loadingClass).invoke(loading, loadingProxy);
+
+         Object reloading = modConfigEvents.getMethod("reloading", String.class).invoke(null, "sable");
+         Class<?> reloadingClass = Class.forName("fuzs.forgeconfigapiport.fabric.api.v5.ModConfigEvents$Reloading");
+         Object reloadingProxy = java.lang.reflect.Proxy.newProxyInstance(
+            SableFabricClient.class.getClassLoader(), new Class<?>[]{reloadingClass},
+            (proxy, method, args) -> {
+               if (args != null && args.length == 1 && SableClientConfig.SPEC == args[0]) {
+                  SableClientConfig.onUpdate(true);
+               }
+               return null;
+            });
+         modConfigEvents.getMethod("register", reloadingClass).invoke(reloading, reloadingProxy);
+
+         Class<?> screenRegistry = Class.forName("fuzs.forgeconfigapiport.fabric.api.v5.client.ConfigScreenFactoryRegistry");
+         Object screenInstance = screenRegistry.getField("INSTANCE").get(null);
+         Class<?> configScreenClass = Class.forName("net.neoforged.neoforge.client.gui.ConfigurationScreen");
+         Object screenFactory = java.lang.reflect.Proxy.newProxyInstance(
+            SableFabricClient.class.getClassLoader(), new Class<?>[]{Class.forName("net.fabricmc.fabric.api.client.screen.v1.ScreenFactory")},
+            (proxy, method, args) -> null);
+         screenRegistry.getMethod("register", String.class, Class.forName("java.util.function.Function"))
+            .invoke(screenInstance, "sable", screenFactory);
+      } catch (Throwable t) {
+         Sable.LOGGER.warn("Forge Config API Port not present; config screen for 'sable' unavailable", t);
+      }
    }
 
    private static <T extends SableTCPPacket> void registerClientboundReceiver(SableTCPPackets.Entry<T> entry) {

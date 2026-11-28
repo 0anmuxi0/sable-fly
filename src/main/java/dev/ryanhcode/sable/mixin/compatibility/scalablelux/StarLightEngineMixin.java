@@ -32,7 +32,8 @@ public abstract class StarLightEngineMixin {
       )},
       at = {@At("RETURN")},
       cancellable = true,
-      remap = false
+      remap = false,
+      require = 0
    )
    private void sable$includeSubLevelOcclusion(int worldX, int worldY, int worldZ, CallbackInfoReturnable<BlockState> cir) {
       if ((Object)this instanceof BlockStarLightEngine) {
@@ -51,7 +52,8 @@ public abstract class StarLightEngineMixin {
       )},
       at = {@At("RETURN")},
       cancellable = true,
-      remap = false
+      remap = false,
+      require = 0
    )
    private void sable$includeCachedSubLevelOcclusion(int sectionIndex, int localIndex, CallbackInfoReturnable<BlockState> cir) {
       if ((Object)this instanceof BlockStarLightEngine) {

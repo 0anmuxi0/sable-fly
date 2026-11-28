@@ -41,13 +41,17 @@ public record ClientboundSableUDPActivationPacket(UUID uuid) implements SableTCP
 
    @Override
    public void handle(SablePacketContext context) {
-      if (!SableClientConfig.ATTEMPT_UDP_NETWORKING.get()) {
+      if (!SableClientConfig.safeGet(SableClientConfig.ATTEMPT_UDP_NETWORKING, false)) {
          Sable.LOGGER.info("Received UDP authentication request, ignoring due to disabled attempt_udp_networking config");
       } else {
          Connection connection = Minecraft.getInstance().getConnection().getConnection();
-         ConnectionExtension connectionExtension = (ConnectionExtension)connection;
+         if (!(connection instanceof ConnectionExtension connectionExtension)
+            || connectionExtension.sable$getUDPChannel() == null
+            || !(connection.getRemoteAddress() instanceof InetSocketAddress baseAddress)) {
+            Sable.LOGGER.warn("UDP transport unavailable; continuing with TCP snapshot synchronization");
+            return;
+         }
          Channel channel = connectionExtension.sable$getUDPChannel();
-         InetSocketAddress baseAddress = (InetSocketAddress)connection.getRemoteAddress();
          InetSocketAddress remoteAddress = new InetSocketAddress(baseAddress.getAddress(), baseAddress.getPort());
          Sable.LOGGER.info("Received UDP authentication request, sending response over UDP to {}", remoteAddress);
          channel.eventLoop().execute(() -> {

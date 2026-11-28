@@ -73,7 +73,7 @@ public class SubLevelHeatMapManager {
 
    public void tick() {
       if (!this.subLevel.isRemoved()) {
-         int steps = SableConfig.SUB_LEVEL_SPLITTING_HEATMAP_STEPS_PER_TICK.getAsInt();
+         int steps = SableConfig.safeGet(SableConfig.SUB_LEVEL_SPLITTING_HEATMAP_STEPS_PER_TICK, 200);
          int i = 0;
 
          while (i < steps && !this.subLevel.isRemoved() && !this.step()) {

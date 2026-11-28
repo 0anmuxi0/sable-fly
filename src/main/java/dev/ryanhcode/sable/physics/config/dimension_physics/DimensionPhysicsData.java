@@ -19,8 +19,16 @@ import org.joml.Vector3dc;
 import org.joml.Vector3fc;
 
 public class DimensionPhysicsData {
-   static final Map<ResourceKey<Level>, DimensionPhysics> DIMENSION_PHYSICS_DATA = new HashMap<>();
+   public static final Map<ResourceKey<Level>, DimensionPhysics> DIMENSION_PHYSICS_DATA = new HashMap<>();
    static final Map<ResourceKey<Level>, DimensionPhysics> DEFAULT_DIMENSION_PHYSICS_DATA = new HashMap<>();
+
+   public static void clearPhysics() {
+      DimensionPhysicsData.DIMENSION_PHYSICS_DATA.clear();
+   }
+
+   public static void putPhysics(ResourceKey<Level> dimension, DimensionPhysics physics) {
+      DimensionPhysicsData.ReloadListener.addKeyWithPriority(DimensionPhysicsData.DIMENSION_PHYSICS_DATA, dimension, physics);
+   }
 
    public static DimensionPhysics of(Level level) {
       DimensionPhysics dimensionPhysics = DIMENSION_PHYSICS_DATA.get(level.dimension());

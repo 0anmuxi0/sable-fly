@@ -14,7 +14,6 @@ import dev.ryanhcode.sable.network.tcp.SableTCPPackets;
 import dev.ryanhcode.sable.physics.config.FloatingBlockMaterialDataHandler;
 import dev.ryanhcode.sable.physics.config.block_properties.PhysicsBlockPropertiesDefinitionLoader;
 import dev.ryanhcode.sable.physics.config.dimension_physics.DimensionPhysicsData;
-import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
@@ -51,7 +50,24 @@ public final class SableFabric implements ModInitializer {
       );
       ServerLifecycleEvents.SYNC_DATA_PACK_CONTENTS
          .register((SyncDataPackContents)(player, joined) -> SableCommonEvents.syncDataPacket(SablePacketSink.player(player)));
-      ConfigRegistry.INSTANCE.register("sable", Type.COMMON, SableConfig.SPEC);
+      registerConfig();
+   }
+
+   /**
+    * Forge Config API Port is an optional runtime dependency: the mod remains fully playable
+    * without it (only the config screen is unavailable). Registered reflectively so the main
+    * entrypoint never hard-crashes on installations that omit the port mod.
+    */
+   private static void registerConfig() {
+      try {
+         Class<?> registry = Class.forName("fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry");
+         Object instance = registry.getField("INSTANCE").get(null);
+         Object type = Class.forName("net.neoforged.fml.config.ModConfig$Type").getField("COMMON").get(null);
+         registry.getMethod("register", String.class, type.getClass(), net.neoforged.neoforge.common.ModConfigSpec.class)
+            .invoke(instance, "sable", type, SableConfig.SPEC);
+      } catch (Throwable t) {
+         Sable.LOGGER.warn("Forge Config API Port not present; config screen for 'sable' unavailable", t);
+      }
    }
 
    private static <T extends SableTCPPacket> void registerPacket(SableTCPPackets.Entry<T> entry) {

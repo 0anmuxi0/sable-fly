@@ -179,9 +179,9 @@ public abstract class LevelRendererMixin {
             double var11 = var8.y;
             double var13 = var8.z;
             Frustum var15 = Minecraft.getInstance().gameRenderer.mainCamera().getCullFrustum();
-            boolean var16 = SableClientConfig.SUB_LEVEL_OCCLUSION_CULLING.get();
-            boolean var17 = SableClientConfig.SUB_LEVEL_CULL_ENCLOSED_BLOCKS.get();
-            double var18 = SableClientConfig.SUB_LEVEL_RENDER_DISTANCE.get();
+            boolean var16 = SableClientConfig.safeGet(SableClientConfig.SUB_LEVEL_OCCLUSION_CULLING, true);
+            boolean var17 = SableClientConfig.safeGet(SableClientConfig.SUB_LEVEL_CULL_ENCLOSED_BLOCKS, true);
+            double var18 = SableClientConfig.safeGet(SableClientConfig.SUB_LEVEL_RENDER_DISTANCE, -1.0);
             double var20 = var18 <= 0.0 ? Double.POSITIVE_INFINITY : var18 * var18;
             boolean var22 = false;
             Object var23 = null;

@@ -4,6 +4,7 @@ import dev.ryanhcode.sable.network.packets.ClientboundSableSnapshotDualPacket;
 import dev.ryanhcode.sable.network.packets.ClientboundSableSnapshotInfoDualPacket;
 import dev.ryanhcode.sable.network.packets.tcp.ClientboundChangeBoundsSubLevelPacket;
 import dev.ryanhcode.sable.network.packets.tcp.ClientboundChangeSubLevelNamePacket;
+import dev.ryanhcode.sable.network.packets.tcp.ClientboundDimensionPhysicsPacket;
 import dev.ryanhcode.sable.network.packets.tcp.ClientboundEnterGizmoPacket;
 import dev.ryanhcode.sable.network.packets.tcp.ClientboundFinalizeSubLevelPacket;
 import dev.ryanhcode.sable.network.packets.tcp.ClientboundFloatingBlockMaterialPacket;
@@ -39,6 +40,7 @@ public class SableTCPPackets {
       clientbound(ClientboundChangeBoundsSubLevelPacket.TYPE, ClientboundChangeBoundsSubLevelPacket.CODEC);
       clientbound(ClientboundFreezePlayerPacket.TYPE, ClientboundFreezePlayerPacket.CODEC);
       clientbound(ClientboundPhysicsPropertyPacket.TYPE, ClientboundPhysicsPropertyPacket.CODEC);
+      clientbound(ClientboundDimensionPhysicsPacket.TYPE, ClientboundDimensionPhysicsPacket.CODEC);
       clientbound(ClientboundRopeSyncPacket.TYPE, ClientboundRopeSyncPacket.CODEC);
       clientbound(ClientboundFloatingBlockMaterialPacket.TYPE, ClientboundFloatingBlockMaterialPacket.CODEC);
       clientbound(ClientboundRecentlySplitSubLevelPacket.TYPE, ClientboundRecentlySplitSubLevelPacket.CODEC);

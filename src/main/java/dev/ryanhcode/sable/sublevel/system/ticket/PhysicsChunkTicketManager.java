@@ -54,7 +54,7 @@ public class PhysicsChunkTicketManager {
       if (!DimensionPhysicsData.of(level).ignoreChunks()) {
          this.expireForcedInhabitedChunks(level, gameTime);
          LongOpenHashSet unloadedChunks = new LongOpenHashSet();
-         boolean cannotUnloadPlayerInhabited = SableConfig.SUB_LEVELS_WITH_PLAYERS_CANNOT_UNLOAD.getAsBoolean();
+         boolean cannotUnloadPlayerInhabited = SableConfig.safeGet(SableConfig.SUB_LEVELS_WITH_PLAYERS_CANNOT_UNLOAD, true);
          BoundingBox3d b = new BoundingBox3d();
          BoundingBox3d b2 = new BoundingBox3d();
          Vector3d velocity = new Vector3d();

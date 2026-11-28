@@ -11,6 +11,28 @@ import net.neoforged.neoforge.common.ModConfigSpec.EnumValue;
 import org.jetbrains.annotations.ApiStatus.Internal;
 
 public final class SableClientConfig {
+   /**
+    * Reads a boolean config value safely (see SableConfig.safeGet).
+    */
+   public static boolean safeGet(BooleanValue value, boolean fallback) {
+      try {
+         return SPEC.isLoaded() ? value.get() : fallback;
+      } catch (IllegalStateException | NullPointerException e) {
+         return fallback;
+      }
+   }
+
+   /**
+    * Reads a double config value safely (see SableConfig.safeGet).
+    */
+   public static double safeGet(DoubleValue value, double fallback) {
+      try {
+         return SPEC.isLoaded() ? value.get() : fallback;
+      } catch (IllegalStateException | NullPointerException e) {
+         return fallback;
+      }
+   }
+
    public static final ModConfigSpec SPEC;
    public static final BooleanValue ATTEMPT_UDP_NETWORKING;
    public static final BooleanValue SUB_LEVEL_DYNAMIC_SHADING;
@@ -73,7 +95,7 @@ public final class SableClientConfig {
       ATTEMPT_UDP_NETWORKING = builder.comment(
             "If Sable should attempt to establish a UDP connection with the server, to receive sub-level movement data over a UDP channel"
          )
-         .define("attempt_udp_networking", true);
+         .define("attempt_udp_networking", false);
       SPEC = builder.build();
    }
 }

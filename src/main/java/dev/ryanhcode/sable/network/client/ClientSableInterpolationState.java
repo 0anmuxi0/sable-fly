@@ -69,7 +69,7 @@ public class ClientSableInterpolationState {
    }
 
    public double getInterpolationDelay() {
-      return SableClientConfig.INTERPOLATION_DELAY.getAsDouble();
+      return SableClientConfig.safeGet(SableClientConfig.INTERPOLATION_DELAY, 1.5);
    }
 
    public void receiveInfo(int msSinceLast, int gameTick, boolean stopped) {

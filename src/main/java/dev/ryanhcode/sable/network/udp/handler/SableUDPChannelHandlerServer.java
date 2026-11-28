@@ -26,7 +26,12 @@ public class SableUDPChannelHandlerServer extends SimpleChannelInboundHandler<Ad
    public void channelActive(ChannelHandlerContext ctx) throws Exception {
       super.channelActive(ctx);
       Sable.LOGGER.info("Server UDP channel active");
-      ((ServerConnectionListenerExtension)this.serverConnectionListener).sable$setupUDPServer(ctx.channel());
+      if (this.serverConnectionListener instanceof ServerConnectionListenerExtension extension) {
+         extension.sable$setupUDPServer(ctx.channel());
+      } else {
+         Sable.LOGGER.warn("UDP server transport unavailable; closing UDP channel and retaining TCP synchronization");
+         ctx.close();
+      }
    }
 
    protected void channelRead0(ChannelHandlerContext ctx, AddressedSableUDPPacket msg) throws Exception {

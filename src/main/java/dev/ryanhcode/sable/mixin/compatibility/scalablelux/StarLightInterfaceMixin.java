@@ -35,7 +35,8 @@ public abstract class StarLightInterfaceMixin {
       method = {"getAnyChunkNow"},
       at = {@At("HEAD")},
       cancellable = true,
-      remap = false
+      remap = false,
+      require = 0
    )
    private void sable$getPlotChunk(int chunkX, int chunkZ, CallbackInfoReturnable<ChunkAccess> cir) {
       if (this.world != null) {

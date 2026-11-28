@@ -1,5 +1,6 @@
 package dev.ryanhcode.sable.network.packets.udp;
 
+import dev.ryanhcode.sable.Sable;
 import dev.ryanhcode.sable.mixinterface.udp.ConnectionExtension;
 import dev.ryanhcode.sable.network.udp.AddressedSableUDPPacket;
 import dev.ryanhcode.sable.network.udp.SableUDPPacket;
@@ -27,9 +28,13 @@ public record SableUDPClientboundKeepAlivePacket() implements SableUDPPacket {
    @Override
    public void handleClient(Level level) {
       Connection connection = Minecraft.getInstance().getConnection().getConnection();
-      ConnectionExtension connectionExtension = (ConnectionExtension)connection;
+      if (!(connection instanceof ConnectionExtension connectionExtension)
+         || connectionExtension.sable$getUDPChannel() == null
+         || !(connection.getRemoteAddress() instanceof InetSocketAddress baseAddress)) {
+         Sable.LOGGER.warn("Ignoring UDP keep-alive because UDP transport is unavailable; TCP synchronization remains active");
+         return;
+      }
       Channel channel = connectionExtension.sable$getUDPChannel();
-      InetSocketAddress baseAddress = (InetSocketAddress)connection.getRemoteAddress();
       InetSocketAddress remoteAddress = new InetSocketAddress(baseAddress.getAddress(), baseAddress.getPort());
       channel.eventLoop().execute(() -> {
          SableUDPServerboundAlivePacket packet = new SableUDPServerboundAlivePacket();

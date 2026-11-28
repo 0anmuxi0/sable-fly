@@ -81,7 +81,7 @@ public record ServerboundPunchSubLevelPacket(BlockPos punchedBlock, Vector3dc lo
                int customCooldown = SableAttributes.getPushCooldownTicks(player);
                if (physicsSystem.tryPunch(player.getGameProfile().id(), customCooldown)) {
                   player.getCooldowns().addCooldown(player.getMainHandItem(), customCooldown);
-                  double downwardStrengthMultiplier = SableConfig.SUB_LEVEL_PUNCH_DOWNWARD_STRENGTH_MULTIPLIER.getAsDouble();
+                  double downwardStrengthMultiplier = SableConfig.safeGet(SableConfig.SUB_LEVEL_PUNCH_DOWNWARD_STRENGTH_MULTIPLIER, 0.175);
                   if (globalDirection.y < 0.0) {
                      globalDirection.mul(1.0, downwardStrengthMultiplier, 1.0);
                   }
@@ -177,7 +177,7 @@ public record ServerboundPunchSubLevelPacket(BlockPos punchedBlock, Vector3dc lo
       MassData massTracker = standingSubLevel.getMassTracker();
       double generalizedInverseMass = massTracker.getInverseNormalMass(localPosition, localDirection);
       double mass = 1.0 / generalizedInverseMass;
-      double strengthMultiplier = SableConfig.SUB_LEVEL_PUNCH_STRENGTH_MULTIPLIER.getAsDouble();
+      double strengthMultiplier = SableConfig.safeGet(SableConfig.SUB_LEVEL_PUNCH_STRENGTH_MULTIPLIER, 2.1);
       return punchCurve(mass) * strengthMultiplier;
    }
 }

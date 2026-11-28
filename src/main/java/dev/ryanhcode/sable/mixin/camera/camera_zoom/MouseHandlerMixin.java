@@ -34,7 +34,7 @@ public class MouseHandlerMixin {
          original.call(instance, selectedSlot);
       } else {
          CameraZoomExtension extension = (CameraZoomExtension)this.minecraft.gameRenderer.mainCamera();
-         extension.sable$setZoomAmount((float)(extension.sable$getZoomAmount() - scrollAmount * SableClientConfig.ZOOM_SENSITIVITY.get()));
+         extension.sable$setZoomAmount((float)(extension.sable$getZoomAmount() - scrollAmount * (float)SableClientConfig.safeGet(SableClientConfig.ZOOM_SENSITIVITY, 0.2)));
       }
    }
 }

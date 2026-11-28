@@ -231,7 +231,7 @@ public class ServerSubLevelContainer extends SubLevelContainer {
          Map<UUID, SubLevelTicketInfo> tickets = this.getAllTickets();
 
          for (ServerSubLevel subLevel : subLevels) {
-            if (SableConfig.VERBOSE_SERIALIZATION_LOGGING.get() && !tickets.containsKey(subLevel.getUniqueId())) {
+            if (SableConfig.safeGet(SableConfig.VERBOSE_SERIALIZATION_LOGGING, false) && !tickets.containsKey(subLevel.getUniqueId())) {
                Sable.LOGGER.error("Sub-level {} was present after world closing, but is not force-loaded.", subLevel);
             }
 

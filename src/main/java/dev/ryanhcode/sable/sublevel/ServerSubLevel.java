@@ -137,9 +137,10 @@ public class ServerSubLevel extends SubLevel implements PhysicsPipelineBody {
          if (!this.isRemoved()) {
             this.updateBoundingBox();
             BoundingBox3dc bounds = this.boundingBox();
-            if (this.isRemoved()
-               || !(bounds.minY() < SableConfig.SUB_LEVEL_REMOVE_MIN.getAsDouble()) && !(bounds.maxY() > SableConfig.SUB_LEVEL_REMOVE_MAX.getAsDouble())) {
-               if (SableConfig.SUB_LEVEL_SPLITTING.getAsBoolean()) {
+            boolean outOfRange = !(bounds.minY() < SableConfig.safeGet(SableConfig.SUB_LEVEL_REMOVE_MIN, -10000.0))
+               && !(bounds.maxY() > SableConfig.safeGet(SableConfig.SUB_LEVEL_REMOVE_MAX, 100000.0));
+            if (this.isRemoved() || outOfRange) {
+               if (SableConfig.safeGet(SableConfig.SUB_LEVEL_SPLITTING, true)) {
                   this.heatMapManager.tick();
                }
             } else {

@@ -28,7 +28,12 @@ public class SableUDPChannelHandlerClient extends SimpleChannelInboundHandler<Ad
       super.channelActive(ctx);
       Sable.LOGGER.info("Client UDP channel active");
       this.channel = ctx.channel();
-      ((ConnectionExtension)this.connection).sable$setUDPChannel(this.channel);
+      if (this.connection instanceof ConnectionExtension extension) {
+         extension.sable$setUDPChannel(this.channel);
+      } else {
+         Sable.LOGGER.warn("UDP client transport unavailable; closing UDP channel and retaining TCP synchronization");
+         ctx.close();
+      }
    }
 
    public void channelInactive(ChannelHandlerContext ctx) throws Exception {

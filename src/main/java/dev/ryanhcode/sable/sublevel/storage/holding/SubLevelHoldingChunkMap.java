@@ -165,7 +165,7 @@ public class SubLevelHoldingChunkMap implements AutoCloseable {
    }
 
    public void saveAll() {
-      if (SableConfig.SUB_LEVEL_SAVING_LOG_MESSAGE.get()) {
+      if (SableConfig.safeGet(SableConfig.SUB_LEVEL_SAVING_LOG_MESSAGE, false)) {
          Sable.LOGGER.info("Saving sub-levels for level '{}'/{}", this.level, this.level.dimension().identifier());
       }
 
@@ -471,7 +471,7 @@ public class SubLevelHoldingChunkMap implements AutoCloseable {
    }
 
    public void processChanges() {
-      this.verboseLogging = SableConfig.VERBOSE_SERIALIZATION_LOGGING.get();
+      this.verboseLogging = SableConfig.safeGet(SableConfig.VERBOSE_SERIALIZATION_LOGGING, false);
       this.processUnloads();
       Object2ObjectMap<UUID, HoldingSubLevel> readySubLevels = new Object2ObjectOpenHashMap();
       ObjectIterator var2 = this.loadedHoldingChunks.values().iterator();

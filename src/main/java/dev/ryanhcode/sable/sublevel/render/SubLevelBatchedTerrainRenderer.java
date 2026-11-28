@@ -76,7 +76,7 @@ public final class SubLevelBatchedTerrainRenderer {
    }
 
    public static boolean isEnabled() {
-      return SableClientConfig.SUB_LEVEL_BATCHED_SECTIONS.get();
+      return SableClientConfig.safeGet(SableClientConfig.SUB_LEVEL_BATCHED_SECTIONS, true);
    }
 
    public static boolean isSectionBatchable(SectionRenderDispatcher var0, RenderSection var1) {
@@ -114,8 +114,8 @@ public final class SubLevelBatchedTerrainRenderer {
          if (var7 != null) {
             ClientSubLevelContainer var8 = SubLevelContainer.getContainer(var7);
             if (var8 != null) {
-               boolean var9 = SableClientConfig.SUB_LEVEL_OCCLUSION_CULLING.get();
-               double var10 = SableClientConfig.SUB_LEVEL_RENDER_DISTANCE.get();
+               boolean var9 = SableClientConfig.safeGet(SableClientConfig.SUB_LEVEL_OCCLUSION_CULLING, true);
+               double var10 = SableClientConfig.safeGet(SableClientConfig.SUB_LEVEL_RENDER_DISTANCE, -1.0);
                double var12 = var10 <= 0.0 ? Double.POSITIVE_INFINITY : var10 * var10;
                Frustum var14 = Minecraft.getInstance().gameRenderer.mainCamera().getCullFrustum();
                long var15 = Util.getMillis();

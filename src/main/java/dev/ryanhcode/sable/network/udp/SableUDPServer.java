@@ -44,11 +44,13 @@ public class SableUDPServer {
    @Internal
    @Nullable
    public static SableUDPServer getServer(MinecraftServer server) {
-      return server.getConnection() instanceof ServerConnectionListenerExtension extension ? extension.sable$getServer() : null;
+      return SableConfig.safeGet(SableConfig.ATTEMPT_UDP_NETWORKING, false) && server.getConnection() instanceof ServerConnectionListenerExtension extension
+         ? extension.sable$getServer()
+         : null;
    }
 
    public boolean isConnectedTo(ServerPlayer player) {
-      if (!SableConfig.ATTEMPT_UDP_NETWORKING.get()) {
+      if (!SableConfig.safeGet(SableConfig.ATTEMPT_UDP_NETWORKING, false)) {
          return false;
       } else {
          if (player.connection.getRemoteAddress() instanceof LocalAddress) {
@@ -65,6 +67,9 @@ public class SableUDPServer {
    }
 
    public boolean sendUDPPacket(ServerPlayer player, SableUDPPacket packet, boolean flush) {
+      if (!SableConfig.safeGet(SableConfig.ATTEMPT_UDP_NETWORKING, false) || !this.channel.isActive()) {
+         return false;
+      }
       if (this.channel.eventLoop().inEventLoop()) {
          throw new IllegalStateException("Cannot send packet from event loop");
       } else {
@@ -104,11 +109,11 @@ public class SableUDPServer {
 
    @Internal
    public void beginAuthentication(ServerPlayer player) {
-      if (!(player.connection.getRemoteAddress() instanceof LocalAddress)) {
+      if (SableConfig.safeGet(SableConfig.ATTEMPT_UDP_NETWORKING, false) && !(player.connection.getRemoteAddress() instanceof LocalAddress)) {
          UUID token = UUID.randomUUID();
          SableUDPAuthenticationState authState = new SableUDPAuthenticationState(token);
          this.udpAuthStates.put(player.connection.connection, authState);
-         if (SableConfig.ATTEMPT_UDP_NETWORKING.get()) {
+         if (SableConfig.safeGet(SableConfig.ATTEMPT_UDP_NETWORKING, false)) {
             player.connection.send(new ClientboundCustomPayloadPacket(new ClientboundSableUDPActivationPacket(token)));
          }
       }

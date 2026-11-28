@@ -72,7 +72,7 @@ public class SubLevelTrackingSystem implements SubLevelObserver {
    }
 
    private boolean shouldLoad(Player player, Vector3dc entityPosition) {
-      double trackingRange = SableConfig.SUB_LEVEL_TRACKING_RANGE.getAsDouble();
+      double trackingRange = SableConfig.safeGet(SableConfig.SUB_LEVEL_TRACKING_RANGE, 320.0);
       return entityPosition.distanceSquared(player.getX(), player.getY(), player.getZ()) < trackingRange * trackingRange;
    }
 

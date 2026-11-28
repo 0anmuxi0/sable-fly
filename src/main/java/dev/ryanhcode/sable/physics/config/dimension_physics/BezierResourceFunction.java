@@ -5,7 +5,11 @@ import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.ryanhcode.sable.util.SableCodecUtil;
 import java.util.ArrayList;
+import io.netty.buffer.ByteBuf;
+import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 
 public class BezierResourceFunction {
    public static final Codec<BezierResourceFunction> CODEC = BezierResourceFunction.BezierPoint.CODEC
@@ -14,6 +18,9 @@ public class BezierResourceFunction {
          bezierPoints -> DataResult.success(new BezierResourceFunction(bezierPoints)),
          bezierResourceFunction -> DataResult.success(bezierResourceFunction.getPoints())
       );
+   public static final StreamCodec<ByteBuf, BezierResourceFunction> STREAM_CODEC = BezierResourceFunction.BezierPoint.STREAM_CODEC
+      .apply(ByteBufCodecs.collection(ArrayList::new))
+      .map(list -> new BezierResourceFunction(new ArrayList<>(list)), function -> new ArrayList<>(function.getPoints()));
    private final List<BezierResourceFunction.BezierPoint> points;
 
    public BezierResourceFunction(List<BezierResourceFunction.BezierPoint> points) {
@@ -73,6 +80,12 @@ public class BezierResourceFunction {
    }
 
    public record BezierPoint(double altitude, double value, double slope) {
+      public static final StreamCodec<ByteBuf, BezierResourceFunction.BezierPoint> STREAM_CODEC = StreamCodec.composite(
+         ByteBufCodecs.DOUBLE, BezierResourceFunction.BezierPoint::altitude,
+         ByteBufCodecs.DOUBLE, BezierResourceFunction.BezierPoint::value,
+         ByteBufCodecs.DOUBLE, BezierResourceFunction.BezierPoint::slope,
+         BezierResourceFunction.BezierPoint::new
+      );
       public static final Codec<BezierResourceFunction.BezierPoint> CODEC = RecordCodecBuilder.create(
          instance -> instance.group(
                Codec.DOUBLE.fieldOf("altitude").forGetter(BezierResourceFunction.BezierPoint::altitude),
