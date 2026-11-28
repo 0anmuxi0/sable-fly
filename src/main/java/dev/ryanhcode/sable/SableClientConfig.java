@@ -67,7 +67,7 @@ public final class SableClientConfig {
       ATTEMPT_UDP_NETWORKING = builder.comment(
             "If Sable should attempt to establish a UDP connection with the server, to receive sub-level movement data over a UDP channel"
          )
-         .define("attempt_udp_networking", true);
+         .define("attempt_udp_networking", false);
       SPEC = builder.build();
    }
 }

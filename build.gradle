@@ -72,5 +72,5 @@ processResources {
 
 tasks.named('jar') {
     dependsOn 'processResources'
-    archiveFileName = "sable-fly.${project.version}-1-fabric+mc${project.minecraft_version}.jar"
+    archiveFileName = "sable-fly.${project.version}-fabric+mc${project.minecraft_version}.jar"
 }

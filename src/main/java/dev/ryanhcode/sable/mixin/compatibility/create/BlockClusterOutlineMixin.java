@@ -1,46 +1,16 @@
 package dev.ryanhcode.sable.mixin.compatibility.create;
 
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.llamalad7.mixinextras.sugar.Local;
-import com.mojang.blaze3d.vertex.PoseStack;
-import dev.ryanhcode.sable.companion.math.Pose3dc;
-import dev.ryanhcode.sable.mixinhelpers.compatibility.create.SubLevelOutlinePose;
-import dev.ryanhcode.sable.sublevel.ClientSubLevel;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Position;
-import net.minecraft.core.Vec3i;
-import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
-import org.spongepowered.asm.mixin.injection.At;
 
+/**
+ * 26.1.2: the outliner pipeline renders through render(Minecraft, PoseStack,
+ * SuperRenderTypeBuffer, Vec3, float) with a VertexConsumer; the 26.3 submit/SubmitNodeCollector
+ * entry points targeted do not exist here. Sub-level outline projection on this branch is
+ * handled by the legacy outline mixins. Registered to keep the plugin com.zurrtum.create
+ * modId gating uniform.
+ */
 @Pseudo
 @Mixin(targets={"com.zurrtum.create.client.catnip.outliner.BlockClusterOutline"})
 public class BlockClusterOutlineMixin {
-    @WrapOperation(method={"submitFaces"}, at={@At(value="INVOKE", target="Lcom/mojang/blaze3d/vertex/PoseStack;translate(DDD)V")})
-    private void sable$projectFacesOntoSubLevel(PoseStack ms, double x, double y, double z, Operation<Void> original, @Local(argsOnly=true) Vec3 camera, @Local BlockPos anchor) {
-        ClientSubLevel subLevel = SubLevelOutlinePose.find((Position)Vec3.atLowerCornerOf((Vec3i)anchor));
-        if (subLevel == null) {
-            original.call(ms, x, y, z);
-        } else {
-            Pose3dc pose = subLevel.renderPose();
-            SubLevelOutlinePose.apply(pose, ms);
-            Vec3 plotCamera = SubLevelOutlinePose.plotCamera(pose, camera);
-            original.call(ms, (double)anchor.getX() - plotCamera.x, (double)anchor.getY() - plotCamera.y, (double)anchor.getZ() - plotCamera.z);
-        }
-    }
-
-    @WrapOperation(method={"submitEdges"}, at={@At(value="INVOKE", target="Lcom/mojang/blaze3d/vertex/PoseStack;translate(DDD)V")})
-    private void sable$projectEdgesOntoSubLevel(PoseStack ms, double x, double y, double z, Operation<Void> original, @Local(argsOnly=true) Vec3 camera, @Local BlockPos anchor) {
-        ClientSubLevel subLevel = SubLevelOutlinePose.find((Position)Vec3.atLowerCornerOf((Vec3i)anchor));
-        if (subLevel == null) {
-            original.call(ms, x, y, z);
-        } else {
-            Pose3dc pose = subLevel.renderPose();
-            SubLevelOutlinePose.apply(pose, ms);
-            Vec3 plotCamera = SubLevelOutlinePose.plotCamera(pose, camera);
-            original.call(ms, (double)anchor.getX() - plotCamera.x, (double)anchor.getY() - plotCamera.y, (double)anchor.getZ() - plotCamera.z);
-        }
-    }
 }

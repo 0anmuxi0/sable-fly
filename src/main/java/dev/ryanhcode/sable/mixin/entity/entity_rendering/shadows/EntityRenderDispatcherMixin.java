@@ -1,98 +1,116 @@
 package dev.ryanhcode.sable.mixin.entity.entity_rendering.shadows;
 
-import com.mojang.blaze3d.vertex.PoseStack;
+import dev.ryanhcode.sable.Sable;
+import dev.ryanhcode.sable.companion.math.BoundingBox3d;
+import dev.ryanhcode.sable.companion.math.JOMLConversion;
+import dev.ryanhcode.sable.companion.math.Pose3dc;
 import dev.ryanhcode.sable.mixinhelpers.entity.entity_rendering.shadows.SubLevelEntityShadowRenderer;
-import java.util.IdentityHashMap;
-import java.util.Map;
-import net.minecraft.client.renderer.SubmitNodeCollector;
+import dev.ryanhcode.sable.sublevel.ClientSubLevel;
+import dev.ryanhcode.sable.sublevel.SubLevel;
+import java.util.List;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.client.renderer.state.level.CameraRenderState;
-import net.minecraft.resources.Identifier;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.BlockPos.MutableBlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.VoxelShape;
+import org.joml.Matrix4d;
+import org.joml.Vector3d;
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
 
 /**
- * Render shadows on sub-levels.
- *
- * <p>26.x equivalent of the 1.21.1 {@code @Inject(method = "renderShadow", at = @At("TAIL"))}
- * injection: vanilla no longer draws shadows directly from {@link EntityRenderDispatcher};
- * instead {@code submit} hands the extracted shadow pieces to the submit pipeline via
- * {@code SubmitNodeCollector#submitShadow}. We hook exactly that call site and attach the
- * sub-level shadow geometry to the same frame through {@code submitCustomGeometry} with
- * vanilla's shadow render type, so it is drawn in the same translucent pass.</p>
+ * 26.3: shadows are extracted in EntityRenderer.finalizeRenderState into
+ * EntityRenderState.shadowPieces (relative offsets + VoxelShape + alpha) and drawn later by
+ * ShadowFeatureRenderer. This hook appends pieces for blocks belonging to intersecting sub-levels
+ * by transforming the vanilla scan volume through each sub-level render pose.
  */
 @Mixin(EntityRenderDispatcher.class)
 public abstract class EntityRenderDispatcherMixin {
+    @ModifyReturnValue(method = {"extractEntity"}, at = {@At("RETURN")})
+    private static <T extends Entity> EntityRenderState sable$extractSubLevelShadows(EntityRenderState state, T entity, float partialTick) {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.level == null || entity == null || state == null) {
+            return state;
+        }
+        Level level = entity.level();
+        float shadowRadius = state.shadowRadius;
+        if (shadowRadius <= 0.0F || state.isInvisible) {
+            return state;
+        }
+        List<EntityRenderState.ShadowPiece> pieces = state.shadowPieces;
+        if (pieces == null) {
+            return state;
+        }
 
-   @Unique
-   private final Map<EntityRenderState, EntityRenderDispatcherMixin.SableShadowRenderData> sable$shadowRenderData = new IdentityHashMap<>();
+        Vec3 entityOrigin = entity.getPosition(partialTick);
+        double strength = (1.0 - state.distanceToCameraSq / 256.0) * state.shadowRadius > 0.0F ? 0.5F : 0.0F;
+        if (strength <= 0.0F && shadowRadius <= 0.0F) {
+            return state;
+        }
 
-   @Inject(
-      method = {"extractEntity"},
-      at = {@At("RETURN")}
-   )
-   private <E extends Entity> void sable$captureShadowEntity(E entity, float partialTicks, CallbackInfoReturnable<EntityRenderState> cir) {
-      this.sable$shadowRenderData.put(cir.getReturnValue(), new EntityRenderDispatcherMixin.SableShadowRenderData(entity, partialTicks));
-   }
+        float shadowHeight = Math.min(shadowRadius / 0.5F, shadowRadius) * 3.0F;
+        BoundingBox3d bounds = new BoundingBox3d(
+            entityOrigin.x - shadowRadius,
+            entityOrigin.y - shadowHeight,
+            entityOrigin.z - shadowRadius,
+            entityOrigin.x + shadowRadius,
+            entityOrigin.y + 0.2,
+            entityOrigin.z + shadowRadius
+        );
 
-   @Inject(
-      method = {"submit"},
-      at = {@At(
-         value = "INVOKE",
-         target = "Lnet/minecraft/client/renderer/SubmitNodeCollector;submitShadow(Lcom/mojang/blaze3d/vertex/PoseStack;FLjava/util/List;)V"
-      )}
-   )
-   private <S extends EntityRenderState> void sable$renderShadowsOnSubLevels(
-      S renderState, CameraRenderState camera, double x, double y, double z,
-      PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CallbackInfo ci
-   ) {
-      EntityRenderDispatcherMixin.SableShadowRenderData data = this.sable$shadowRenderData.get(renderState);
-      if (data == null) {
-         return;
-      }
+        MutableBlockPos pos = new MutableBlockPos();
+        for (SubLevel subLevel : Sable.HELPER.getAllIntersecting(level, bounds)) {
+            Pose3dc renderPose = ((ClientSubLevel)subLevel).renderPose();
+            BoundingBox3d localBounds = new BoundingBox3d();
+            bounds.transformInverse(renderPose, localBounds);
 
-      Entity entity = data.entity();
-      float partialTick = data.partialTick();
-      float shadowRadius = renderState.shadowRadius;
-      if (shadowRadius <= 0.0F) {
-         return;
-      }
+            int minY = Mth.floor(localBounds.minY);
+            int maxY = Mth.floor(localBounds.maxY);
+            for (int y = minY; y <= maxY; y++) {
+                for (int x = Mth.floor(localBounds.minX); x <= Mth.floor(localBounds.maxX); x++) {
+                    for (int z = Mth.floor(localBounds.minZ); z <= Mth.floor(localBounds.maxZ); z++) {
+                        pos.set(x, y, z);
+                        Level plotLevel = subLevel.getLevel();
+                        var blockState = plotLevel.getBlockState(pos);
+                        if (blockState.getRenderShape() == net.minecraft.world.level.block.RenderShape.INVISIBLE
+                            || !blockState.isCollisionShapeFullBlock(plotLevel, pos)) {
+                            continue;
+                        }
+                        VoxelShape shape = blockState.getShape(plotLevel, pos);
+                        if (shape.isEmpty()) {
+                            continue;
+                        }
 
-      // 26.x vanilla folds the distance fade into the strength before the old
-      // renderShadow(Entity, float, float, ...) got it; replicate the default
-      // EntityRenderer shadow strength factor here.
-      float strength = (float)((1.0 - renderState.distanceToCameraSq / 256.0) * EntityRenderDispatcherMixin.SableShadowRenderData.DEFAULT_SHADOW_STRENGTH);
-      if (strength <= 0.0F) {
-         return;
-      }
+                        int brightness = plotLevel.getMaxLocalRawBrightness(pos);
+                        if (brightness <= 3) {
+                            continue;
+                        }
 
-      submitNodeCollector.submitCustomGeometry(
-         poseStack,
-         RenderTypes.entityShadow(Identifier.withDefaultNamespace("textures/misc/shadow.png")),
-         (pose, vertexConsumer) -> SubLevelEntityShadowRenderer.renderEntityShadowOnSubLevels(entity, strength, partialTick, shadowRadius, vertexConsumer, pose)
-      );
-   }
+                        Vector3d worldPosVec = renderPose.transformPosition(new Vector3d(x + 0.5, y + 0.5, z + 0.5), new Vector3d());
+                        Vec3 worldPos = new Vec3(worldPosVec.x, worldPosVec.y, worldPosVec.z);
+                        float alpha = Mth.clamp((float)((entityOrigin.y - (y + 1)) * -0.5 * 0.5) * 2.0F, 0.0F, 1.0F);
+                        alpha *= net.minecraft.client.renderer.Lightmap.getBrightness(plotLevel.dimensionType(), brightness);
+                        if (alpha <= 0.0F) {
+                            continue;
+                        }
 
-   @Inject(
-      method = {"submit"},
-      at = {@At("TAIL")}
-   )
-   private <S extends EntityRenderState> void sable$clearShadowData(
-      S renderState, CameraRenderState camera, double x, double y, double z,
-      PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CallbackInfo ci
-   ) {
-      this.sable$shadowRenderData.remove(renderState);
-   }
-
-   @Unique
-   private record SableShadowRenderData(Entity entity, float partialTick) {
-      private static final float DEFAULT_SHADOW_STRENGTH = 0.5F;
-   }
+                        float relativeX = (float)(worldPos.x - state.x);
+                        float relativeY = (float)(worldPos.y - state.y);
+                        float relativeZ = (float)(worldPos.z - state.z);
+                        pieces.add(new EntityRenderState.ShadowPiece(relativeX, relativeY, relativeZ, shape, alpha));
+                    }
+                }
+            }
+        }
+        return state;
+    }
 }

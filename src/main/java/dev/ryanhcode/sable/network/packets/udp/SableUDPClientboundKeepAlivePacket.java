@@ -27,9 +27,15 @@ public record SableUDPClientboundKeepAlivePacket() implements SableUDPPacket {
    @Override
    public void handleClient(Level level) {
       Connection connection = Minecraft.getInstance().getConnection().getConnection();
-      ConnectionExtension connectionExtension = (ConnectionExtension)connection;
+      if (!(connection instanceof ConnectionExtension connectionExtension)
+         || !(connection.getRemoteAddress() instanceof InetSocketAddress baseAddress)) {
+         return;
+      }
+
       Channel channel = connectionExtension.sable$getUDPChannel();
-      InetSocketAddress baseAddress = (InetSocketAddress)connection.getRemoteAddress();
+      if (channel == null) {
+         return;
+      }
       InetSocketAddress remoteAddress = new InetSocketAddress(baseAddress.getAddress(), baseAddress.getPort());
       channel.eventLoop().execute(() -> {
          SableUDPServerboundAlivePacket packet = new SableUDPServerboundAlivePacket();

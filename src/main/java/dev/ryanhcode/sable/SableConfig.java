@@ -53,7 +53,7 @@ public final class SableConfig {
          )
          .define("disable_udp_pipeline", false);
       ATTEMPT_UDP_NETWORKING = builder.comment("If Sable should attempt to authenticate with clients and send them sub-level movement data over UDP")
-         .define("attempt_udp_networking", true);
+         .define("attempt_udp_networking", false);
       SUB_LEVEL_SAVING_LOG_MESSAGE = builder.comment("If Sable should log when saving sub-levels for a dimension.")
          .define("sub_level_saving_log_message", true);
       VERBOSE_SERIALIZATION_LOGGING = builder.comment(

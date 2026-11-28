@@ -17,7 +17,8 @@ public abstract class BlockStarLightEngineMixin {
       method = {"checkBlock"},
       at = {@At("STORE")},
       index = 9,
-      remap = false
+      remap = false,
+      require = 0
    )
    private int sable$includeSubLevelEmissionOnCheck(int original, LightChunkGetter lightAccess, int worldX, int worldY, int worldZ) {
       return Math.max(original, SubLevelDynamicLights.getLightEmission(BlockPos.asLong(worldX, worldY, worldZ)));
@@ -27,7 +28,8 @@ public abstract class BlockStarLightEngineMixin {
       method = {"calculateLightValue"},
       at = {@At("STORE")},
       index = 7,
-      remap = false
+      remap = false,
+      require = 0
    )
    private int sable$includeSubLevelEmissionOnRecalculate(int original, LightChunkGetter lightAccess, int worldX, int worldY, int worldZ, int expect) {
       return Math.max(original, SubLevelDynamicLights.getLightEmission(BlockPos.asLong(worldX, worldY, worldZ)));

@@ -43,19 +43,29 @@ public record ClientboundSableUDPActivationPacket(UUID uuid) implements SableTCP
    public void handle(SablePacketContext context) {
       if (!SableClientConfig.ATTEMPT_UDP_NETWORKING.get()) {
          Sable.LOGGER.info("Received UDP authentication request, ignoring due to disabled attempt_udp_networking config");
-      } else {
-         Connection connection = Minecraft.getInstance().getConnection().getConnection();
-         ConnectionExtension connectionExtension = (ConnectionExtension)connection;
-         Channel channel = connectionExtension.sable$getUDPChannel();
-         InetSocketAddress baseAddress = (InetSocketAddress)connection.getRemoteAddress();
-         InetSocketAddress remoteAddress = new InetSocketAddress(baseAddress.getAddress(), baseAddress.getPort());
-         Sable.LOGGER.info("Received UDP authentication request, sending response over UDP to {}", remoteAddress);
-         channel.eventLoop().execute(() -> {
-            SableUDPAuthenticationPacket packet = new SableUDPAuthenticationPacket(this.uuid.toString());
-            AddressedSableUDPPacket envelope = new AddressedSableUDPPacket(packet, remoteAddress);
-            ChannelFuture writeFuture = channel.writeAndFlush(envelope);
-            writeFuture.addListener(ChannelFutureListener.FIRE_EXCEPTION_ON_FAILURE);
-         });
+         return;
       }
+
+      Connection connection = Minecraft.getInstance().getConnection().getConnection();
+      if (!(connection instanceof ConnectionExtension connectionExtension)
+         || !(connection.getRemoteAddress() instanceof InetSocketAddress baseAddress)) {
+         Sable.LOGGER.debug("Ignoring UDP authentication request because this connection has no UDP channel support");
+         return;
+      }
+
+      Channel channel = connectionExtension.sable$getUDPChannel();
+      if (channel == null) {
+         Sable.LOGGER.debug("Ignoring UDP authentication request because no UDP channel is available; TCP remains active");
+         return;
+      }
+
+      InetSocketAddress remoteAddress = new InetSocketAddress(baseAddress.getAddress(), baseAddress.getPort());
+      Sable.LOGGER.info("Received UDP authentication request, sending response over UDP to {}", remoteAddress);
+      channel.eventLoop().execute(() -> {
+         SableUDPAuthenticationPacket packet = new SableUDPAuthenticationPacket(this.uuid.toString());
+         AddressedSableUDPPacket envelope = new AddressedSableUDPPacket(packet, remoteAddress);
+         ChannelFuture writeFuture = channel.writeAndFlush(envelope);
+         writeFuture.addListener(ChannelFutureListener.FIRE_EXCEPTION_ON_FAILURE);
+      });
    }
 }
