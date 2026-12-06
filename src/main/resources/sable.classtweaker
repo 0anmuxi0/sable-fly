@@ -93,6 +93,6 @@ extendable method net/minecraft/world/entity/Entity getEyePosition (F)Lnet/minec
 extendable method net/minecraft/world/entity/Entity setRemoved (Lnet/minecraft/world/entity/Entity$RemovalReason;)V
 
 # Camera types / punching accessors
-accessible method net/minecraft/client/CameraType <init> (ZZ)V
+accessible method net/minecraft/client/CameraType <init> (Ljava/lang/String;IZZ)V
 accessible method net/minecraft/world/item/Item getPlayerPOVHitResult (Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/level/ClipContext$Fluid;)Lnet/minecraft/world/phys/BlockHitResult;
 
