@@ -82,7 +82,7 @@ mutable field net/minecraft/client/renderer/chunk/SectionRenderDispatcher buffer
 accessible method net/minecraft/world/level/Level getEntities ()Lnet/minecraft/world/level/entity/LevelEntityGetter;
 
 # L-3 access widener (audit)
-accessible method net/minecraft/client/CameraType <init> (ZZ)V
+accessible method net/minecraft/client/CameraType <init> (Ljava/lang/String;IZZ)V
 accessible method net/minecraft/world/item/Item getPlayerPOVHitResult (Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/level/ClipContext$Fluid;)Lnet/minecraft/world/phys/BlockHitResult;
 
 # Respawning
