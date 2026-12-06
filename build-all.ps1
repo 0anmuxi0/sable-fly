@@ -23,7 +23,7 @@ foreach ($b in $branches) {
     git checkout $b
     if ($LASTEXITCODE -ne 0) { throw "checkout $b failed" }
 
-    .\gradlew.bat clean build --no-daemon --console=plain
+    .\gradlew.bat clean build --no-daemon
     if ($LASTEXITCODE -ne 0) { throw "build failed on branch $b" }
 
     Get-ChildItem "build\libs\*.jar" | ForEach-Object {
