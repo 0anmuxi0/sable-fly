@@ -17,7 +17,7 @@ for %%b in (mc26.2 mc26.3 mc26.1.2) do (
     echo ==== Build branch: %%b ====
     "%GIT%" checkout %%b
     if errorlevel 1 exit /b 1
-    call gradlew.bat clean build --no-daemon --console=plain
+    call gradlew.bat clean build --no-daemon
     if errorlevel 1 exit /b 1
     for %%f in (build\libs\*.jar) do (
         copy /y "%%f" "%OUT%\" >nul
