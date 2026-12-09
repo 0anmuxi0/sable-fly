@@ -49,8 +49,8 @@ jobs:
         run: |
           set -euo pipefail
           mc="$(sed -n 's/^minecraft_version=//p' gradle.properties 2>/dev/null | head -n1 | tr -d '[:space:]' || true)"
-          # 分支名优先（mc26.1.2 -> 26.1.2），PR / tag / dispatch 则回退到 gradle.properties
-          if [[ "${GITHUB_REF_NAME}" =~ ^mc([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+          # 分支名优先（mc26.1.2 -> 26.1.2，mc26.2 -> 26.2），PR / tag / dispatch 则回退到 gradle.properties
+          if [[ "${GITHUB_REF_NAME}" =~ ^mc([0-9]+(\.[0-9]+)+)$ ]]; then
             mc="${BASH_REMATCH[1]}"
           fi
           [ -n "${mc}" ] || mc="unknown"
@@ -163,6 +163,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: read
     steps:
       - name: Download built jar
         uses: actions/download-artifact@v4
