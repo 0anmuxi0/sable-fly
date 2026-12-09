@@ -26,7 +26,7 @@ public abstract class ContraptionActorWorldPosMixin {
         SubLevel subLevel = Sable.HELPER.getContaining((Entity)self);
         String behaviourName = behaviour.getClass().getSimpleName();
         if (subLevel == null) {
-            Sable.LOGGER.info("[drill-diag] {} plotPos={} -> subLevel=NULL (no transform)", behaviourName, plotPos);
+            Sable.LOGGER.debug("[drill-diag] {} plotPos={} -> subLevel=NULL (no transform)", behaviourName, plotPos);
             original.call(behaviour, context, plotPos);
             return;
         }
@@ -34,7 +34,7 @@ public abstract class ContraptionActorWorldPosMixin {
         Vector3d projected = new Vector3d();
         Sable.HELPER.projectOutOfSubLevel(context.world, (Vector3dc)sample, projected);
         BlockPos worldPos = BlockPos.containing((double)projected.x, (double)projected.y, (double)projected.z);
-        Sable.LOGGER.info("[drill-diag] {} plotPos={} -> worldPos={} (subLevel={})", new Object[]{behaviourName, plotPos, worldPos, subLevel.getUniqueId()});
+        Sable.LOGGER.debug("[drill-diag] {} plotPos={} -> worldPos={} (subLevel={})", new Object[]{behaviourName, plotPos, worldPos, subLevel.getUniqueId()});
         original.call(behaviour, context, worldPos);
     }
 }

@@ -98,14 +98,18 @@ implements KinematicContraption {
         Level level;
         if (!this.sable$initialized && (level = this.level()) instanceof ServerLevel) {
             ServerLevel serverLevel = (ServerLevel)level;
+            // 诊断日志（debug 级，默认不输出，避免进世界刷屏）
+            Sable.LOGGER.debug("[ctrp-diag] init attempt pos={} anchor={} level={}", new Object[]{this.position(), this.getAnchorVec(), level});
             this.sable$buildProperties();
             if (this.sable$massTracker == null || this.sable$massTracker.getCenterOfMass() == null) {
                 this.sable$initialized = true;
+                Sable.LOGGER.debug("[ctrp-diag] init FAILED (massTracker invalid) pos={} - contraption NOT registered", this.position());
                 return;
             }
             this.sable$addToPlot();
             this.sable$addToPipeline(serverLevel);
             this.sable$initialized = true;
+            Sable.LOGGER.debug("[ctrp-diag] registered mass={} plotHit={} pos={}", new Object[]{this.sable$massTracker.getMass(), Sable.HELPER.getContaining(this) != null, this.position()});
         }
     }
 
@@ -130,6 +134,7 @@ implements KinematicContraption {
 
     @Unique
     private void sable$buildProperties() {
+        Sable.LOGGER.debug("[ctrp-diag] buildProperties: blocks={} (contraption local coords)", this.contraption.getBlocks().size());
         for (Map.Entry entry : this.contraption.getBlocks().entrySet()) {
             BlockPos blockPos = (BlockPos)entry.getKey();
             StructureTemplate.StructureBlockInfo info = (StructureTemplate.StructureBlockInfo)entry.getValue();
@@ -149,11 +154,13 @@ implements KinematicContraption {
             this.sable$floatingClusterContainer.addFloatingBlock(state, new Vector3d((double)blockPos.getX(), (double)blockPos.getY(), (double)blockPos.getZ()));
         }
         if (this.sable$localBounds == null) {
+            Sable.LOGGER.debug("[ctrp-diag] buildProperties FAIL localBounds=null (empty blocks)");
             this.sable$massTracker = null;
             return;
         }
         this.sable$massTracker = MassTracker.build(this.sable$blockGetter(), (BoundingBox3ic)this.sable$localBounds);
         if (this.sable$massTracker.isInvalid()) {
+            Sable.LOGGER.debug("[ctrp-diag] buildProperties FAIL massTracker invalid (bounds={})", this.sable$localBounds);
             this.sable$massTracker = null;
             return;
         }
@@ -169,6 +176,9 @@ implements KinematicContraption {
         if (subLevel != null) {
             ServerSubLevel serverSubLevel = (ServerSubLevel)subLevel;
             serverSubLevel.getPlot().addContraption(this);
+            Sable.LOGGER.debug("[ctrp-diag] addToPlot: plotHit=true subLevel={}", serverSubLevel.getUniqueId());
+        } else {
+            Sable.LOGGER.debug("[ctrp-diag] addToPlot: plotHit=false (containing subLevel=null)");
         }
     }
 

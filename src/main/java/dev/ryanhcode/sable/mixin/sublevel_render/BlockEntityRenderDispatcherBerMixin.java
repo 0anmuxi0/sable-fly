@@ -45,7 +45,7 @@ public class BlockEntityRenderDispatcherBerMixin {
          sable$berEntities.put(var6, var1);
          if (sable$extractLogs < 8) {
             sable$extractLogs++;
-            SABLE$LOGGER.info(
+            SABLE$LOGGER.debug(
                "[sable-ber] extracted {} type={} state={}", new Object[]{var1.getClass().getSimpleName(), var6.blockEntityType, System.identityHashCode(var6)}
             );
          }
@@ -61,7 +61,7 @@ public class BlockEntityRenderDispatcherBerMixin {
       BlockEntity var6 = sable$berEntities.get(var1);
       if (sable$submitLogs < 8) {
          sable$submitLogs++;
-         SABLE$LOGGER.info("[sable-ber] submit state={} type={} knownBe={}", new Object[]{System.identityHashCode(var1), var1.blockEntityType, var6 != null});
+         SABLE$LOGGER.debug("[sable-ber] submit state={} type={} knownBe={}", new Object[]{System.identityHashCode(var1), var1.blockEntityType, var6 != null});
       }
 
       if (var6 != null) {
@@ -70,12 +70,12 @@ public class BlockEntityRenderDispatcherBerMixin {
             if (var7 == null) {
                if (sable$transformLogs < 12) {
                   sable$transformLogs++;
-                  SABLE$LOGGER.info("[sable-ber] no registered renderer for {} type={}", var6.getClass().getSimpleName(), var1.blockEntityType);
+                  SABLE$LOGGER.debug("[sable-ber] no registered renderer for {} type={}", var6.getClass().getSimpleName(), var1.blockEntityType);
                }
             } else {
                if (sable$submitLogs < 12) {
                   sable$submitLogs++;
-                  SABLE$LOGGER.info("[sable-ber] invoking custom renderer for {} (type={})", var6.getClass().getSimpleName(), var1.blockEntityType);
+                  SABLE$LOGGER.debug("[sable-ber] invoking custom renderer for {} (type={})", var6.getClass().getSimpleName(), var1.blockEntityType);
                }
 
                sable$berEntities.remove(var1);

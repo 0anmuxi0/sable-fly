@@ -7,7 +7,6 @@
  */
 package dev.ryanhcode.sable.mixin.compatibility.create.trains;
 
-import com.llamalad7.mixinextras.sugar.Local;
 import com.zurrtum.create.content.trains.entity.CarriageContraptionEntity;
 import com.zurrtum.create.client.content.contraptions.render.ContraptionVisual;
 import com.zurrtum.create.client.content.trains.entity.CarriageContraptionVisual;

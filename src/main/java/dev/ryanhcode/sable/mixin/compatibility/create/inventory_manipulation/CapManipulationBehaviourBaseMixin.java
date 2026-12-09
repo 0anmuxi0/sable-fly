@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
-import java.util.function.Predicate;
+import com.google.common.base.Predicate;
 
 /**
  * mc26.3 移植：Create-Fly 26.3 已改用 Create 自己的 FluidInventory 体系，
@@ -42,7 +42,7 @@ public abstract class CapManipulationBehaviourBaseMixin {
         this.sable$caughtPos = null;
         BlockEntity found = helper.runIncludingSubLevels(level, Vec3.atCenterOf(blockPos), true, helper.getContaining(level, blockPos), (subLevel, internalPos) -> {
             BlockEntity caughtBE = original.call(level, internalPos);
-            if (caughtBE != null && filter.test(caughtBE)) {
+            if (caughtBE != null && filter.apply(caughtBE)) {
                 this.sable$caughtPos = internalPos;
                 return caughtBE;
             }

@@ -63,7 +63,7 @@ public class ServerConnectionListenerMixin implements ServerConnectionListenerEx
 
     @Inject(method = "startTcpServerListener", at = @At("HEAD"))
     private void sable$startTcpServerListener(final InetAddress inetAddress, final int port, final CallbackInfo ci) {
-        if (SableConfig.DISABLE_UDP_PIPELINE.get()) {
+        if (SableConfig.safeGet(SableConfig.DISABLE_UDP_PIPELINE, false)) {
             return;
         }
 
@@ -97,7 +97,7 @@ public class ServerConnectionListenerMixin implements ServerConnectionListenerEx
 
     @Inject(method = "startMemoryChannel", at = @At("TAIL"))
     private void sable$startMemoryChannel(final CallbackInfoReturnable<SocketAddress> cir) {
-        if (SableConfig.DISABLE_UDP_PIPELINE.get()) {
+        if (SableConfig.safeGet(SableConfig.DISABLE_UDP_PIPELINE, false)) {
             return;
         }
 

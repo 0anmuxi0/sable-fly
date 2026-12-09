@@ -53,7 +53,7 @@ public class ChainConveyorInteractionHandlerMixin {
     }
 
     @Overwrite
-    public static void drawCustomBlockSelection(Minecraft mc, PoseStack ms, SubmitNodeCollector collector, Vec3 camera, float partialTick) {
+    public static void drawCustomBlockSelection(PoseStack ms, SubmitNodeCollector collector, Vec3 camera, float partialTick) {
         if (selectedLift == null || selectedShape == null) {
             return;
         }
@@ -69,7 +69,7 @@ public class ChainConveyorInteractionHandlerMixin {
         } else {
             ms.translate(pos.x() - camera.x, pos.y() - camera.y, pos.z() - camera.z);
         }
-        ((ChainConveyorShapeAccessor)selectedShape).invokeSubmitOutline(mc, selectedLift, ms, collector, partialTick);
+        ((ChainConveyorShapeAccessor)selectedShape).invokeSubmitOutline(selectedLift, ms, collector, partialTick);
         ms.popPose();
     }
 }
