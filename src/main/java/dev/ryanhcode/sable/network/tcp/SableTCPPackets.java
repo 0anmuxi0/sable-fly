@@ -3,6 +3,7 @@ package dev.ryanhcode.sable.network.tcp;
 import dev.ryanhcode.sable.network.packets.ClientboundSableSnapshotDualPacket;
 import dev.ryanhcode.sable.network.packets.ClientboundSableSnapshotInfoDualPacket;
 import dev.ryanhcode.sable.network.packets.tcp.ClientboundChangeBoundsSubLevelPacket;
+import dev.ryanhcode.sable.network.packets.tcp.ClientboundDimensionPhysicsPacket;
 import dev.ryanhcode.sable.network.packets.tcp.ClientboundChangeSubLevelNamePacket;
 import dev.ryanhcode.sable.network.packets.tcp.ClientboundEnterGizmoPacket;
 import dev.ryanhcode.sable.network.packets.tcp.ClientboundFinalizeSubLevelPacket;
@@ -39,6 +40,8 @@ public class SableTCPPackets {
       clientbound(ClientboundChangeBoundsSubLevelPacket.TYPE, ClientboundChangeBoundsSubLevelPacket.CODEC);
       clientbound(ClientboundFreezePlayerPacket.TYPE, ClientboundFreezePlayerPacket.CODEC);
       clientbound(ClientboundPhysicsPropertyPacket.TYPE, ClientboundPhysicsPropertyPacket.CODEC);
+      // §4.4：维度物理参数同步（自 mc26.2 移植）
+      clientbound(ClientboundDimensionPhysicsPacket.TYPE, ClientboundDimensionPhysicsPacket.CODEC);
       clientbound(ClientboundRopeSyncPacket.TYPE, ClientboundRopeSyncPacket.CODEC);
       clientbound(ClientboundFloatingBlockMaterialPacket.TYPE, ClientboundFloatingBlockMaterialPacket.CODEC);
       clientbound(ClientboundRecentlySplitSubLevelPacket.TYPE, ClientboundRecentlySplitSubLevelPacket.CODEC);

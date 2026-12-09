@@ -2,12 +2,14 @@ package dev.ryanhcode.sable;
 
 import dev.ryanhcode.sable.api.sublevel.ServerSubLevelContainer;
 import dev.ryanhcode.sable.api.sublevel.SubLevelContainer;
+import dev.ryanhcode.sable.network.packets.tcp.ClientboundDimensionPhysicsPacket;
 import dev.ryanhcode.sable.network.packets.tcp.ClientboundFloatingBlockMaterialPacket;
 import dev.ryanhcode.sable.network.packets.tcp.ClientboundPhysicsPropertyPacket;
 import dev.ryanhcode.sable.network.tcp.SablePacketSink;
 import dev.ryanhcode.sable.physics.chunk.VoxelNeighborhoodState;
 import dev.ryanhcode.sable.physics.config.FloatingBlockMaterialDataHandler;
 import dev.ryanhcode.sable.physics.config.block_properties.PhysicsBlockPropertiesDefinitionLoader;
+import dev.ryanhcode.sable.physics.config.dimension_physics.DimensionPhysicsData;
 import dev.ryanhcode.sable.physics.floating_block.FloatingBlockController;
 import dev.ryanhcode.sable.sublevel.ServerSubLevel;
 import dev.ryanhcode.sable.sublevel.SubLevel;
@@ -90,5 +92,7 @@ public class SableCommonEvents {
             .map(e -> new ClientboundFloatingBlockMaterialPacket(e.getKey(), e.getValue()))
             .toArray(CustomPacketPayload[]::new)
       );
+      // §4.4：维度物理参数同步（mc26.2 的 SableCommonEvents 里有，26.3 漏了）
+      sink.sendPacket(new ClientboundDimensionPhysicsPacket(DimensionPhysicsData.allPhysics()));
    }
 }

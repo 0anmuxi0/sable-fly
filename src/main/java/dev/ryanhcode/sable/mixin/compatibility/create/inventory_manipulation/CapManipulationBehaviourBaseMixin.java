@@ -16,13 +16,15 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
-import java.util.function.Predicate;
+import com.google.common.base.Predicate;
 
 /**
  * mc26.3 移植：Create-Fly 26.3 已改用 Create 自己的 FluidInventory 体系，
  * {@code findNewCapability} 通过 {@code world.getBlockEntity(pos)} 取目标方块实体，
  * 再调用 {@code getCapability(world, pos, blockEntity, side)}。
  * 这里让目标查找跨子关卡进行，并把实际命中的坐标传入 getCapability。
+ * 注意：{@code filter} 字段在 26.3 的 Create-Fly 中为 {@code com.google.common.base.Predicate}，
+ * 类型写错会导致 mixin 应用期字段类型不匹配（运行期崩溃）。
  */
 @Mixin(value = {CapManipulationBehaviourBase.class})
 public abstract class CapManipulationBehaviourBaseMixin {
@@ -42,7 +44,8 @@ public abstract class CapManipulationBehaviourBaseMixin {
         this.sable$caughtPos = null;
         BlockEntity found = helper.runIncludingSubLevels(level, Vec3.atCenterOf(blockPos), true, helper.getContaining(level, blockPos), (subLevel, internalPos) -> {
             BlockEntity caughtBE = original.call(level, internalPos);
-            if (caughtBE != null && filter.test(caughtBE)) {
+            // 26.3 的 Create-Fly 用的是 Guava Predicate（javap 确认），调用 apply 而非 test
+            if (caughtBE != null && filter.apply(caughtBE)) {
                 this.sable$caughtPos = internalPos;
                 return caughtBE;
             }

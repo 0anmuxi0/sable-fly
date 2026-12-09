@@ -3,6 +3,7 @@ package dev.ryanhcode.sable.physics.config.dimension_physics;
 import dev.ryanhcode.sable.Sable;
 import dev.ryanhcode.sable.companion.math.JOMLConversion;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import net.minecraft.core.registries.Registries;
@@ -21,6 +22,19 @@ import org.joml.Vector3fc;
 public class DimensionPhysicsData {
    static final Map<ResourceKey<Level>, DimensionPhysics> DIMENSION_PHYSICS_DATA = new HashMap<>();
    static final Map<ResourceKey<Level>, DimensionPhysics> DEFAULT_DIMENSION_PHYSICS_DATA = new HashMap<>();
+
+   // mc26.3 补齐（自 mc26.2 移植）：服务端同步维度物理参数到客户端时使用
+   public static void clearPhysics() {
+      DimensionPhysicsData.DIMENSION_PHYSICS_DATA.clear();
+   }
+
+   public static void putPhysics(ResourceKey<Level> dimension, DimensionPhysics physics) {
+      DimensionPhysicsData.ReloadListener.addKeyWithPriority(DimensionPhysicsData.DIMENSION_PHYSICS_DATA, dimension, physics);
+   }
+
+   public static List<DimensionPhysics> allPhysics() {
+      return List.copyOf(DIMENSION_PHYSICS_DATA.values());
+   }
 
    public static DimensionPhysics of(Level level) {
       DimensionPhysics dimensionPhysics = DIMENSION_PHYSICS_DATA.get(level.dimension());

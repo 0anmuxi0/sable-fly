@@ -28,7 +28,10 @@ public interface VibrationSystemTickerMixin {
       return Sable.HELPER.projectOutOfSubLevel(level, original.call(instance));
    }
 
-   @WrapOperation(require = 0, method = {"receiveVibration", "method_51408", "tryReloadVibrationParticle"},
+   // L-2：26.3 的 VibrationSystem$Ticker 只有 receiveVibration / tryReloadVibrationParticle /
+   // lambda$trySelectAndScheduleVibration$0 三处调用 User#getPositionSource（javap -c 确认），
+   // 混淆残留 method_51408 已不存在，改为 26.3 的真实方法名。
+   @WrapOperation(require = 0, method = {"receiveVibration", "tryReloadVibrationParticle", "lambda$trySelectAndScheduleVibration$0"},
       at = {@At(
          value = "INVOKE",
          target = "Lnet/minecraft/world/level/gameevent/vibrations/VibrationSystem$User;getPositionSource()Lnet/minecraft/world/level/gameevent/PositionSource;"

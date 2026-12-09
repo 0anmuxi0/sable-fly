@@ -81,7 +81,8 @@ public abstract class ContraptionLightSamplingMixin {
         }
         long n = SABLE_LOG.incrementAndGet();
         if (n <= 5 || n % 3000 == 0) {
-            Sable.LOGGER.info("[light3-diag] plotPos={} -> worldPos={} sky={} block={} packed={}",
+            // 光照采样是逐帧热路径：诊断日志降为 debug
+            Sable.LOGGER.debug("[light3-diag] plotPos={} -> worldPos={} sky={} block={} packed={}",
                     pos, worldPos, sky, block, packed);
         }
         cir.setReturnValue(packed);

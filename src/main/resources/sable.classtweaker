@@ -92,6 +92,8 @@ accessible method net/minecraft/server/level/ServerPlayer$RespawnPosAngle <init>
 accessible method net/minecraft/world/entity/LivingEntity dismountVehicle (Lnet/minecraft/world/entity/Entity;)V
 accessible field net/minecraft/world/entity/Entity removalReason Lnet/minecraft/world/entity/Entity$RemovalReason;
 
+# L-5 核验：这两条 extendable 不是无效声明 —— 26.3 的 Entity#getEyePosition(F) 与 Entity#setRemoved 都是 final，
+# 正是靠 AW 去掉 final，exposure 的 CameraStandEntityMixin 与 AbstractContraptionEntityMixin 才能覆盖它们（删除会编译失败）。
 extendable method net/minecraft/world/entity/Entity getEyePosition (F)Lnet/minecraft/world/phys/Vec3;
 extendable method net/minecraft/world/entity/Entity setRemoved (Lnet/minecraft/world/entity/Entity$RemovalReason;)V
 

@@ -5,6 +5,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import dev.ryanhcode.sable.render.sky_light_shadow.SableSkyLightShadows;
 import dev.ryanhcode.sable.sublevel.render.SubLevelBatchedTerrainRenderer;
+import net.minecraft.client.renderer.chunk.ChunkSectionsToRender;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
@@ -15,6 +16,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
  * 26.3 port of the upstream {@code mixin/sky_light_shadow/LevelRendererMixin.java}.
@@ -62,12 +64,12 @@ public class LevelRendererMixin {
      * frame, before the main terrain pass consumes the projection matrix again.
      */
     @Inject(method = "prepareChunkRenders", at = @At("TAIL"))
-    private void sable$renderSkyLightShadowMap(final Matrix4fc modelViewMatrix, final boolean respectTranslucentOrder, final CallbackInfo ci) {
+    private void sable$renderSkyLightShadowMap(final Matrix4fc modelViewMatrix, final boolean respectTranslucentOrder, final CallbackInfoReturnable<ChunkSectionsToRender> cir) {
         SableSkyLightShadows.renderShadowMap(SubLevelBatchedTerrainRenderer.getFrameGroups());
     }
 
     @Inject(method = "prepareChunkRendersIndirect", at = @At("TAIL"))
-    private void sable$renderSkyLightShadowMapIndirect(final Matrix4fc modelViewMatrix, final boolean respectTranslucentOrder, final CallbackInfo ci) {
+    private void sable$renderSkyLightShadowMapIndirect(final Matrix4fc modelViewMatrix, final boolean respectTranslucentOrder, final CallbackInfoReturnable<ChunkSectionsToRender> cir) {
         SableSkyLightShadows.renderShadowMap(SubLevelBatchedTerrainRenderer.getFrameGroups());
     }
 
