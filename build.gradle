@@ -41,9 +41,6 @@ tasks.withType(JavaCompile).configureEach {
 
 loom {
     accessWidenerPath = file("src/main/resources/sable.classtweaker")
-    mods {
-        "sable" { sourceSet sourceSets.main }
-    }
     runs {
         client {
             client()
@@ -59,6 +56,17 @@ loom {
     }
 }
 
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = "sable-gametest"
+        enableGameTests = true
+        enableClientGameTests = false
+        eula = true
+        clearRunDirectory = true
+    }
+}
+
 processResources {
     inputs.property "version", project.version
     inputs.property "minecraft_version", project.minecraft_version
@@ -66,6 +74,23 @@ processResources {
 
     filesMatching("fabric.mod.json") {
         expand "version": project.version, "minecraft_version": project.minecraft_version, "fabric_version": project.fabric_version
+    }
+}
+
+// One command that runs every automated test we have: JUnit unit tests plus the
+// in-game Fabric gametest suite (a real headless Minecraft server with sable loaded).
+tasks.register('text') {
+    group = 'verification'
+    description = 'Runs all Sable Fly tests: unit tests + in-game gametests.'
+    dependsOn 'test', 'runGameTest'
+}
+
+tasks.named('runGameTest') {
+    systemProperty 'fabric-api.gametest.report-file',
+            layout.buildDirectory.file('test-results/gametest/TEST-gametest.xml').get().asFile.absolutePath
+    // Optional: ./gradlew text -Dgametest.filter=physics_ to run a subset.
+    if (System.getProperty('gametest.filter')) {
+        systemProperty 'fabric-api.gametest.filter', System.getProperty('gametest.filter')
     }
 }
 

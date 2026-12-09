@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "sable-gametest",
+  "version": "1.0.0",
+  "name": "Sable Fly GameTests",
+  "description": "In-game regression tests for Sable Fly. Only loaded during gametest runs.",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": [
+      "dev.ryanhcode.sable.gametest.SableGameTests",
+      "dev.ryanhcode.sable.gametest.PhysicsGameTests",
+      "dev.ryanhcode.sable.gametest.AssemblyGameTests"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "*",
+    "sable": "*"
+  }
+}
