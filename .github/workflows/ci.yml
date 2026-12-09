@@ -1,0 +1,179 @@
+# Sable-Fly CI —— 构建 + 全部游戏内测试 + 标签发版
+# 文档：docs/CI-CD.md
+name: CI
+
+on:
+  push:
+    branches:
+      - mc26.1.2
+      - mc26.2
+      - mc26.3
+    tags:
+      - 'v*'
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+# 默认最小权限：只读。只有 release job 需要 contents: write。
+permissions:
+  contents: read
+
+# 同一 PR / 同一分支只跑最新的一个，旧的自动取消。
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # 本地预构建依赖 jar 所在的公共 release tag（见 docs/CI-CD.md）
+  DEPS_RELEASE_TAG: dev-deps-26x
+
+jobs:
+  # 读取当前检出版本的 minecraft_version，供 job 名与 artifact 名使用，
+  # 这样 required status checks 可以按 "test (26.1.2)" 这种名字精确匹配。
+  meta:
+    name: detect MC version
+    runs-on: ubuntu-latest
+    outputs:
+      mc: ${{ steps.detect.outputs.mc }}
+    steps:
+      - name: Checkout gradle.properties
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: gradle.properties
+          sparse-checkout-cone-mode: false
+
+      - name: Detect Minecraft version
+        id: detect
+        shell: bash
+        run: |
+          set -euo pipefail
+          mc="$(sed -n 's/^minecraft_version=//p' gradle.properties 2>/dev/null | head -n1 | tr -d '[:space:]' || true)"
+          # 分支名优先（mc26.1.2 -> 26.1.2），PR / tag / dispatch 则回退到 gradle.properties
+          if [[ "${GITHUB_REF_NAME}" =~ ^mc([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+            mc="${BASH_REMATCH[1]}"
+          fi
+          [ -n "${mc}" ] || mc="unknown"
+          echo "Minecraft version = ${mc}"
+          echo "mc=${mc}" >> "${GITHUB_OUTPUT}"
+
+  test:
+    name: test (${{ needs.meta.outputs.mc }})
+    needs: meta
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # libs/*.jar 被 .gitignore 忽略，构建却必需（files("libs/...")）。
+      # 已提交在仓库里的分支直接命中；缺失时从公共 release 下载（公共 release 无需 token）。
+      - name: Ensure local dependency jars (libs/)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p libs
+          base="https://github.com/${GITHUB_REPOSITORY}/releases/download/${DEPS_RELEASE_TAG}"
+          jars=(
+            sable-fabric-26.2-3.0.0.jar
+            sable-fabric-26.3-3.0.0.jar
+            ForgeConfigAPIPort-v26.1.5-mc26.1.x-Fabric.jar
+            ForgeConfigAPIPort-v26.2.1-mc26.2.x-Fabric.jar
+            forgeconfigapiport-fabric-26.3.1.jar
+            create-fly-26.1.2-6.0.9-4.jar
+            create-fly-26.2-6.0.9-2.jar
+            create-fly-26.3-6.0.9-2.jar
+          )
+          missing=()
+          for f in "${jars[@]}"; do
+            if [ -s "libs/${f}" ]; then
+              echo "present: libs/${f}"
+              continue
+            fi
+            echo "download: ${base}/${f}"
+            if curl -fL --retry 3 --retry-delay 2 --connect-timeout 20 -o "libs/${f}.part" "${base}/${f}"; then
+              mv "libs/${f}.part" "libs/${f}"
+            else
+              rm -f "libs/${f}.part"
+              missing+=("${f}")
+            fi
+          done
+          if [ ${#missing[@]} -gt 0 ]; then
+            echo "::error::缺少构建所需的本地 jar：${missing[*]}"
+            echo "::error::请确认 https://github.com/${GITHUB_REPOSITORY}/releases/tag/${DEPS_RELEASE_TAG} 上存在这些资产（更新方法见 docs/CI-CD.md）。"
+            exit 1
+          fi
+
+      - name: Set up JDK 25 (temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Set up Gradle (dependency cache)
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
+
+      # text = test(单元测试) + runGameTest(真实无头服务端 gametest)
+      # jar 需要单独点名：Loom 的 runGameTest 不产出 jar，text 不含 jar 任务
+      - name: Run all tests (unit + in-game gametest) and assemble jar
+        shell: bash
+        run: |
+          set -o pipefail
+          ./gradlew text jar --console=plain --no-daemon --stacktrace 2>&1 | tee gradle-text.log
+
+      - name: Upload mod jar
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sable-fly-${{ needs.meta.outputs.mc }}-jar
+          path: build/libs/*.jar
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Upload gametest report and gradle log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sable-fly-${{ needs.meta.outputs.mc }}-gametest
+          path: |
+            build/test-results/**
+            gradle-text.log
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Upload game test crash reports and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sable-fly-${{ needs.meta.outputs.mc }}-crash-logs
+          path: |
+            build/run/gameTest/crash-reports/**
+            build/run/gameTest/logs/**
+          if-no-files-found: ignore
+          retention-days: 14
+
+  release:
+    name: release
+    # 只在 push tag v* 且构建/测试通过后发版
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: [meta, test]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Download built jar
+        uses: actions/download-artifact@v4
+        with:
+          name: sable-fly-${{ needs.meta.outputs.mc }}-jar
+          path: dist
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.jar
+          fail_on_unmatched_files: true
+          generate_release_notes: true
