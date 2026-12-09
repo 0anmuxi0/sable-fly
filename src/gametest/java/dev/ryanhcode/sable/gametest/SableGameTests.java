@@ -100,4 +100,20 @@ public final class SableGameTests {
         }
         helper.succeed();
     }
+    @GameTest
+    public void commandsRegistered(final GameTestHelper helper) {
+        final var dispatcher = helper.getLevel().getServer().getCommands().getDispatcher();
+        final var sable = dispatcher.getRoot().getChild("sable");
+        if (sable == null) {
+            helper.fail("/sable command is not registered");
+            return;
+        }
+        for (final String sub : new String[]{"paused", "info", "forceload", "physics", "spawn", "assemble", "storage", "debug", "engage_gizmo"}) {
+            if (sable.getChild(sub) == null) {
+                helper.fail("/sable " + sub + " is not registered");
+                return;
+            }
+        }
+        helper.succeed();
+    }
 }
