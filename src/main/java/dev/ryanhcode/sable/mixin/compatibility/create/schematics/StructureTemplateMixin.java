@@ -49,7 +49,7 @@ implements StructureTemplateExtension {
     }
 
     @Inject(require = 0, method={"fillEntityList"}, at={@At(value="INVOKE", target="Ljava/util/List;clear()V")})
-    private void fillEntityList(Level level, BlockPos minPos, BlockPos maxPos, CallbackInfo ci, @Local List<Entity> entities) {
+    private void fillEntityList(Level level, BlockPos minPos, BlockPos maxPos, net.minecraft.util.ProblemReporter reporter, CallbackInfo ci, @Local List<Entity> entities) {
         ActiveSableCompanion helper = Sable.HELPER;
         SubLevel schematicSubLevel = helper.getContaining(level, (Vec3i)minPos);
         entities.removeIf(entity -> {
