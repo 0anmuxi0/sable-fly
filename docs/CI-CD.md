@@ -288,3 +288,43 @@ required checks 用 ruleset 的 `required_status_checks` 规则追加即可。
 | PR 一直等 required check | 检查名字是否与 job 实际上报名一致；见第 5 节第 4 点 |
 | gametest 挂起 | 看 `build/run/gameTest/logs/latest.log`；必要时用 `-Dgametest.filter=` 缩小范围 |
 | 发版没有 jar | 确认 tag 以 `v` 开头（`v*`），且 `test` job 成功产出 `build/libs/*.jar` |
+
+## 7. 测试覆盖与维护
+
+### 7.1 当前游戏内用例
+
+`./gradlew text` 会拉起一个真实无头 Minecraft 服务端，加载 `sable` 并执行 Fabric Game Test API 注册的全部用例：
+
+| 用例 | 结构模板 | 验证内容 |
+| --- | --- | --- |
+| serverBootsWithSable | 默认 | 子关卡容器、物理系统、ActiveSableCompanion 均已就位 |
+| subLevelLifecycle | 默认 | 子关卡分配、方块写入、容器注册、空间查询、移除 |
+| structureTemplateLoaded | brittlebreak | 测试结构模板可用（26.x 的 packed .snbt 格式） |
+| commandsRegistered | 默认 | /sable 命令树注册完整 |
+| testBrittleBreaking | brittlebreak | 世界方块 → 子关卡装配的往返一致性（上游 AssemblyTest） |
+| testContinuousCollision | continuouscollision | 运动中的子关卡被墙体正确阻挡（上游 PhysicsTest） |
+| testGravity | gravity | 子关卡速度跟随维度重力（上游 PhysicsTest，可选） |
+| testSnag | snag | 子关卡撞击墙体后停住（上游 PhysicsTest，可选） |
+
+testGravity / testSnag 与上游一样标记为 required = false：它们依赖物理求解的收敛，
+偶发失败不代表回归，重跑即可；required = true 的用例一旦失败，CI 立即变红。
+
+### 7.2 新增用例的步骤
+
+1. 若需要新结构，从上游 reference/sable/common/src/main/resources/data/sable/structure/*.nbt
+   转换：python tools/nbt2snbt.py（输出到 src/gametest/resources/data/sable-gametest/gametest/structure/）。
+   注意 26.x 的 gametest 结构必须是 packed 格式（palette 为字符串数组、data 记录 pos+state），
+   并且 DataVersion 要与当前分支一致（26.1.2 = 4790），否则模板会静默变成全空气。
+2. 在 src/gametest/java/dev/ryanhcode/sable/gametest/ 下写用例，并在
+   src/gametest/resources/fabric.mod.json 的 fabric-gametest 入口中登记测试类。
+3. 本地执行 ./gradlew text 确认，再推送触发 CI。
+
+### 7.3 规则
+
+- main 只能通过 PR 合并：已开启分支保护（enforce_admins、禁止强推/删除、必须解决讨论），
+  并关闭 merge commit / rebase merge，仅允许 squash merge，合并后自动删除分支。
+- required_approving_review_count 为 0，保证单人仓库不会被自己的 PR 卡死；
+  如需强制评审，把该值设为 1 即可。
+- required status checks 暂未开启：避免在 main 首次 PR 跑通之前锁死合并。等第一个 PR 的
+  test (x.y.z) 上报后，用 gh api -X PATCH .../branches/main/protection 只添加当前真正上报的那个
+  check 名（一次只加一个，否则 PR 会因缺少其他版本的 check 被拦截）。
