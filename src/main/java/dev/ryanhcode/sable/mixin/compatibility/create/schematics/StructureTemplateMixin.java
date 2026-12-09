@@ -17,6 +17,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
@@ -49,7 +50,7 @@ implements StructureTemplateExtension {
     }
 
     @Inject(require = 0, method={"fillEntityList"}, at={@At(value="INVOKE", target="Ljava/util/List;clear()V")})
-    private void fillEntityList(Level level, BlockPos minPos, BlockPos maxPos, CallbackInfo ci, @Local List<Entity> entities) {
+    private void fillEntityList(Level level, BlockPos minPos, BlockPos maxPos, ProblemReporter reporter, CallbackInfo ci, @Local List<Entity> entities) {
         ActiveSableCompanion helper = Sable.HELPER;
         SubLevel schematicSubLevel = helper.getContaining(level, (Vec3i)minPos);
         entities.removeIf(entity -> {
