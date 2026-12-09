@@ -13,7 +13,9 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(value={ValueBox.class})
 public abstract class ValueBoxMixin {
-    @Redirect(require = 0, method={"submit"}, at=@At(value="INVOKE", target="Lcom/mojang/blaze3d/vertex/PoseStack;translate(DDD)V", ordinal=0))
+    // 26.1.2 的 ValueBox 只有 legacy render(Minecraft, PoseStack, SuperRenderTypeBuffer, Vec3, float)，
+    // submit 是 26.3 的入口；这里改注入 render，require=0 仍保留作为兜底
+    @Redirect(require = 0, method={"render"}, at=@At(value="INVOKE", target="Lcom/mojang/blaze3d/vertex/PoseStack;translate(DDD)V", ordinal=0))
     public void sable$translate(PoseStack ms, double pX, double pY, double pZ) {
         Vec3 camera = Minecraft.getInstance().gameRenderer.getMainCamera().position();
         Vec3 center = new Vec3(pX + camera.x, pY + camera.y, pZ + camera.z);

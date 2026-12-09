@@ -48,7 +48,8 @@ public abstract class StarLightInterfaceMixin {
    }
 
    @WrapMethod(
-      method = {"handleUpdateInternal"}
+      method = {"handleUpdateInternal"},
+      require = 0
    )
    private void sable$withSubLevelLights(ChunkTasks task, SkyStarLightEngine skyEngine, BlockStarLightEngine blockEngine, Operation<Void> original) {
       SubLevelDynamicLights.beginLightUpdates(this.lightEngine);

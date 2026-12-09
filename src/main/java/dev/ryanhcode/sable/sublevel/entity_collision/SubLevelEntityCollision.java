@@ -409,7 +409,7 @@ public class SubLevelEntityCollision {
             collisionInfo.firstCollisions = firstCollisions;
             if (entity instanceof net.minecraft.world.entity.player.Player p && p.isLocalPlayer()
                   && (SABLE$PLAYER_DIAG++ < 3 || SABLE$PLAYER_DIAG % 240 == 0)) {
-               Sable.LOGGER.info("[p-coli] subHcol={} tracking={} motion={},{},{} inherited={}",
+               Sable.LOGGER.debug("[p-coli] subHcol={} tracking={} motion={},{},{} inherited={}",
                   collisionInfo.subLevelHorizontalCollision,
                   collisionInfo.trackingSubLevel != null,
                   collisionMotion.x, collisionMotion.y, collisionMotion.z,
