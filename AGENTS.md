@@ -1,4 +1,4 @@
-# AGENT.md — Sable-Fly 仓库工作规则
+# AGENTS.md — Sable-Fly 仓库工作规则
 
 本文件是自动化 agent（含 AI 编程助手）在本仓库中工作时必须遵守的规则。
 人类贡献者规则见 [CONTRIBUTING.md](CONTRIBUTING.md)，两者保持一致，有冲突时以本文件为准。
