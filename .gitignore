@@ -1,0 +1,25 @@
+build/
+.gradle/
+*.log
+*.bak
+.dsh-ops/
+dist/*.jar
+src-java-cfr-backup/
+--folder/
+*.classtweaker.bak
+*.iml
+.idea/
+run/
+runs/
+run-game.bat
+
+# 本地参考源码（不纳入 git 跟踪）
+reference/
+
+
+# 本地工作目录（不纳入 git 跟踪）
+.agents/
+.audit/
+.upstream-sable/
+/sable.mixins.json
+.vscode/

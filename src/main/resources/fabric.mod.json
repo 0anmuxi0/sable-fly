@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "sable",
+  "version": "${version}",
+  "name": "Sable",
+  "description": "Interactive moving block structures with physics, ported for Fabric ${minecraft_version}.",
+  "authors": [
+    "RyanHCode"
+  ],
+  "contact": {
+    "sources": "https://github.com/ryanhcode/sable-companion",
+    "issues": "https://github.com/ryanhcode/sable/issues"
+  },
+  "accessWidener": "sable.classtweaker",
+  "license": "PolyForm Shield License 1.0.0",
+  "icon": "icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.ryanhcode.sable.fabric.SableFabric"
+    ],
+    "client": [
+      "dev.ryanhcode.sable.fabric.client.SableFabricClient"
+    ]
+  },
+  "mixins": [
+    "sable.mixins.json",
+    "sable-fabric.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.0",
+    "minecraft": "${minecraft_version}",
+    "java": ">=25",
+    "fabric-api": ">=${fabric_version}",
+    "forgeconfigapiport": ">=26.4.4"
+  },
+  "custom": {
+    "lithium:options": {
+      "mixin.entity.collisions.unpushable_cramming": false,
+      "mixin.world.chunk_access": false,
+      "mixin.world.chunk_ticking": false,
+      "mixin.world.tick_scheduler": false
+    }
+  },
+  "breaks": {
+    "sodium": "<0.9.3-alpha.1",
+    "sablecompanion": "<1.6.0",
+    "scalablelux": [
+      "<0.1.6",
+      ">=0.1.7-"
+    ]
+  },
+  "jars": [
+    {
+      "file": "META-INF/jars/lz4-java-1.11.0.jar"
+    },
+    {
+      "file": "META-INF/jars/maven-artifact-3.8.5.jar"
+    }
+  ]
+}
