@@ -1,0 +1,110 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.18.4'
+}
+
+group = maven_group
+version = mod_version
+
+repositories {
+    mavenLocal()
+    mavenCentral()
+    maven { url = 'https://maven.fabricmc.net/' }
+    maven { url = 'https://api.modrinth.com/maven' ; content { includeGroup 'maven.modrinth' } }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+    implementation "io.github.llamalad7:mixinextras-fabric:0.5.5"
+    compileOnly "org.apache.maven:maven-artifact:3.8.5"
+    include "org.apache.maven:maven-artifact:3.8.5"
+    include "at.yawk.lz4:lz4-java:1.11.0"
+    compileOnly "com.electronwill.night-config:core:3.6.7"
+    compileOnly "maven.modrinth:scalablelux:0.1.6+fabric.c25518a"
+
+    // 本地预构建依赖（无法从公共仓库获取）
+    implementation files("libs/ForgeConfigAPIPort-v26.1.5-mc26.1.x-Fabric.jar")
+    runtimeOnly "org.apache.maven:maven-artifact:3.8.5"
+    runtimeOnly "at.yawk.lz4:lz4-java:1.11.0"
+    compileOnly files("libs/create-fly-26.1.2-6.0.9-4.jar")
+    runtimeOnly files("libs/create-fly-26.1.2-6.0.9-4.jar")
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs.addAll(['-Xmaxerrs', '10000'])
+}
+
+loom {
+    accessWidenerPath = file("src/main/resources/sable.classtweaker")
+    mods {
+        "sable" { sourceSet sourceSets.main }
+    }
+    runs {
+        client {
+            client()
+            name = "Sable Fly Client"
+            runDir = "runs/client"
+            vmArg "-Xmx4G"
+        }
+        server {
+            server()
+            name = "Sable Fly Server"
+            runDir = "runs/server"
+        }
+    }
+}
+
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = "sable-gametest"
+        enableGameTests = true
+        enableClientGameTests = false
+        eula = true
+        clearRunDirectory = true
+    }
+}
+
+processResources {
+    inputs.property "version", project.version
+    inputs.property "minecraft_version", project.minecraft_version
+    inputs.property "fabric_version", project.fabric_version
+
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version, "minecraft_version": project.minecraft_version, "fabric_version": project.fabric_version
+    }
+}
+
+// One command that runs every automated test we have: JUnit unit tests plus the
+// in-game Fabric gametest suite (a real headless Minecraft server with sable loaded).
+tasks.register('text') {
+    group = 'verification'
+    description = 'Runs all Sable Fly tests: unit tests + in-game gametests.'
+    dependsOn 'test', 'runGameTest'
+}
+
+tasks.named('runGameTest') {
+    systemProperty 'sable.test.vanillaOrigin', System.getProperty('sable.test.vanillaOrigin', 'false')
+    doFirst {
+        // Keep the disposable game test server on loopback, even after Loom clears its directory.
+        def testDir = layout.buildDirectory.dir("run/gameTest").get().asFile
+        testDir.mkdirs()
+        new File(testDir, "server.properties").text = "server-ip=127.0.0.1\nserver-port=0\n"
+    }
+    systemProperty 'fabric-api.gametest.report-file',
+            layout.buildDirectory.file('test-results/gametest/TEST-gametest.xml').get().asFile.absolutePath
+    // Optional: ./gradlew text -Dgametest.filter=physics_ to run a subset.
+    if (System.getProperty('gametest.filter')) {
+        systemProperty 'fabric-api.gametest.filter', System.getProperty('gametest.filter')
+    }
+}
+
+tasks.named('jar') {
+    dependsOn 'processResources'
+    archiveFileName = "sable-fly.${project.version}-fabric+mc${project.minecraft_version}.jar"
+}
