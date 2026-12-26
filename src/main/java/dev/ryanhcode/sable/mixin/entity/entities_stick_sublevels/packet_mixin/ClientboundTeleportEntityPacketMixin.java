@@ -1,0 +1,49 @@
+package dev.ryanhcode.sable.mixin.entity.entities_stick_sublevels.packet_mixin;
+
+import dev.ryanhcode.sable.mixinterface.entity.entities_stick_sublevels.packet_mixin.PacketActuallyInSubLevelExtension;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.game.ClientboundTeleportEntityPacket;
+import org.spongepowered.asm.mixin.Final;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Mutable;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+@Mixin({ClientboundTeleportEntityPacket.class})
+public class ClientboundTeleportEntityPacketMixin implements PacketActuallyInSubLevelExtension {
+   @Shadow
+   @Final
+   @Mutable
+   public static StreamCodec<FriendlyByteBuf, ClientboundTeleportEntityPacket> STREAM_CODEC;
+   @Unique
+   private boolean sable$actuallyInSubLevel;
+
+   @Inject(require = 0, method = {"<clinit>"},
+      at = {@At("TAIL")}
+   )
+   private static void sable$extendStreamCodec(CallbackInfo ci) {
+      StreamCodec<FriendlyByteBuf, ClientboundTeleportEntityPacket> original = STREAM_CODEC;
+      STREAM_CODEC = StreamCodec.of((buffer, packet) -> {
+         original.encode(buffer, packet);
+         buffer.writeBoolean(((PacketActuallyInSubLevelExtension)(Object)packet).sable$isActuallyInSubLevel());
+      }, buffer -> {
+         ClientboundTeleportEntityPacket packet = original.decode(buffer);
+         ((PacketActuallyInSubLevelExtension)(Object)packet).sable$setActuallyInSubLevel(buffer.readBoolean());
+         return packet;
+      });
+   }
+
+   @Override
+   public void sable$setActuallyInSubLevel(boolean actuallyInSubLevel) {
+      this.sable$actuallyInSubLevel = actuallyInSubLevel;
+   }
+
+   @Override
+   public boolean sable$isActuallyInSubLevel() {
+      return this.sable$actuallyInSubLevel;
+   }
+}
