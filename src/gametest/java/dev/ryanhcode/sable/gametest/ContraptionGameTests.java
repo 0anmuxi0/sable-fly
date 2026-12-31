@@ -8,6 +8,7 @@ import com.zurrtum.create.content.contraptions.bearing.MechanicalBearingBlockEnt
 import dev.ryanhcode.sable.Sable;
 import dev.ryanhcode.sable.api.sublevel.KinematicContraption;
 import dev.ryanhcode.sable.api.sublevel.SubLevelContainer;
+import dev.ryanhcode.sable.companion.math.Pose3d;
 import dev.ryanhcode.sable.compatibility.create.ContraptionTransforms;
 import dev.ryanhcode.sable.gametest.mixin.ContraptionColliderInvoker;
 import dev.ryanhcode.sable.sublevel.ServerSubLevel;
@@ -18,11 +19,15 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Matrix4f;
+import org.joml.Quaternionf;
 import org.joml.Vector3d;
+import org.joml.Vector3f;
 
 public final class ContraptionGameTests {
     private static final BlockPos ARM = new BlockPos(2, 0, 0);
@@ -88,6 +93,40 @@ public final class ContraptionGameTests {
             SableTestHelper.removeSubLevel(container, parent);
         }
         helper.succeed();
+    }
+
+    @GameTest
+    public void bearingLightFollowsParent(GameTestHelper helper) {
+        final BlockPos lamp = new BlockPos(2, 1, 2);
+        helper.setBlock(lamp, Blocks.GLOWSTONE);
+        final BlockPos lit = helper.absolutePos(lamp).above();
+        final Pose3d parent = new Pose3d();
+        parent.rotationPoint().set(20480000.5, 64.5, -20479999.5);
+        parent.orientation().rotationY(Math.PI / 2);
+        parent.position().set(lit.getX() + 2.5, lit.getY() - 1.5, lit.getZ() + 0.5);
+        final BlockPos first = lightSample(parent);
+        parent.position().add(0, 2, 0);
+        final BlockPos second = lightSample(parent);
+        parent.position().add(-17, 0, 0);
+        if (!first.equals(lit) || !second.equals(lit.above(2)) || !lightSample(parent).equals(lit.above(2).west(17))) {
+            helper.fail("Bearing lighting did not follow the rotated parent across sections: " + first + ", " + second);
+            return;
+        }
+        helper.succeedWhen(() -> {
+            int near = helper.getLevel().getBrightness(LightLayer.BLOCK, first);
+            int far = helper.getLevel().getBrightness(LightLayer.BLOCK, second);
+            if (near != 14 || far != 12) {
+                helper.fail("Expected glowstone light levels 14 and 12, got " + near + " and " + far);
+            }
+        });
+    }
+
+    private static BlockPos lightSample(Pose3d parent) {
+        // Create appends the bearing rotation to the shared light transform.
+        Matrix4f light = ContraptionTransforms.worldLightTransform(new Matrix4f(), parent, 20480000, 66, -20480000);
+        light.rotateAround(new Quaternionf().rotationY((float) (Math.PI / 2)), 0.5f, 0.5f, 0.5f);
+        Vector3f tip = light.transformPosition(new Vector3f(ARM.getX() + 0.5f, 0.5f, 0.5f));
+        return BlockPos.containing(tip.x, tip.y, tip.z);
     }
 
     @GameTest

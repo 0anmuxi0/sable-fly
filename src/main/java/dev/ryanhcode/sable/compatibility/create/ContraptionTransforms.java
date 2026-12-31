@@ -8,6 +8,8 @@ import dev.ryanhcode.sable.mixin.compatibility.create.contraptions.Matrix3dAcces
 import dev.ryanhcode.sable.sublevel.SubLevel;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Matrix4d;
+import org.joml.Matrix4f;
 
 /** Coordinate conversions shared by Create Fly’s separate server and client collision loops. */
 public final class ContraptionTransforms {
@@ -17,6 +19,11 @@ public final class ContraptionTransforms {
 
     public static AABB worldBounds(AABB box, Pose3dc parent) {
         return new BoundingBox3d(box).transform(parent).toMojang();
+    }
+
+    public static Matrix4f worldLightTransform(Matrix4f dest, Pose3dc parent, double x, double y, double z) {
+        // Project before narrowing: a float cannot retain block offsets at plot coordinates.
+        return dest.set(parent.bakeIntoMatrix(new Matrix4d()).translate(x, y, z));
     }
 
     public static Vec3 worldAnchor(Vec3 anchor, Pose3dc parent) {

@@ -116,6 +116,7 @@
         "compatibility.create.tracks.TrackBlockOutlineMixin",
         "compatibility.create.tracks.TrackGraphVisualizerMixin",
         "compatibility.create.tracks.TrackTargetingClientMixin",
+        "compatibility.create.contraptions.ContraptionEntityRendererMixin",
         "compatibility.create.contraptions.ContraptionVisualMixin",
         "compatibility.exposure.CameraPosesMixin",
         "compatibility.exposure.CameraStandEntityMixin",
