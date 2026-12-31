@@ -10,6 +10,7 @@
     "fabric-gametest": [
       "dev.ryanhcode.sable.gametest.SableGameTests",
       "dev.ryanhcode.sable.gametest.PhysicsGameTests",
+      "dev.ryanhcode.sable.gametest.ContraptionGameTests",
       "dev.ryanhcode.sable.gametest.AssemblyGameTests",
       "dev.ryanhcode.sable.gametest.StorageGameTests"
     ]
