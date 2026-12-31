@@ -71,6 +71,10 @@ fabricApi {
 }
 
 processResources {
+    // Create Fly bundles its own Flywheel shader ABI and world-space light lookup.
+    // The standalone Flywheel scene uniforms are not bound by this backend.
+    exclude "assets/flywheel/flywheel/**"
+
     inputs.property "version", project.version
     inputs.property "minecraft_version", project.minecraft_version
     inputs.property "fabric_version", project.fabric_version
