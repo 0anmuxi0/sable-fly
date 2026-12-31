@@ -7,6 +7,7 @@
   "environment": "*",
   "mixins": ["sable-gametest.mixins.json"],
   "entrypoints": {
+    "fabric-client-gametest": ["dev.ryanhcode.sable.gametest.StructureLightClientTest"],
     "fabric-gametest": [
       "dev.ryanhcode.sable.gametest.SableGameTests",
       "dev.ryanhcode.sable.gametest.PhysicsGameTests",

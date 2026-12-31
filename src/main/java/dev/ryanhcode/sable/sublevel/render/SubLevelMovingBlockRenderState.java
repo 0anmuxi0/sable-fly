@@ -1,21 +1,27 @@
 package dev.ryanhcode.sable.sublevel.render;
 
+import dev.ryanhcode.sable.sublevel.ClientSubLevel;
 import net.minecraft.client.renderer.block.MovingBlockRenderState;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.state.BlockState;
-import org.jetbrains.annotations.Nullable;
 
 public class SubLevelMovingBlockRenderState extends MovingBlockRenderState {
-   @Nullable
-   private Level level;
+   private final ClientSubLevel subLevel;
 
-   public void sable$setLevel(Level level) {
-      this.level = level;
+   public SubLevelMovingBlockRenderState(ClientSubLevel subLevel) {
+      this.subLevel = subLevel;
    }
 
    @Override
    public BlockState getBlockState(BlockPos pos) {
-      return this.level == null ? super.getBlockState(pos) : this.level.getBlockState(pos);
+      return this.subLevel.getLevel().getBlockState(pos);
+   }
+
+   @Override
+   public int getBrightness(LightLayer layer, BlockPos pos) {
+      int brightness = super.getBrightness(layer, pos);
+      // The plot light engine cannot see roofs in world space. Scale only its sky channel.
+      return layer == LightLayer.SKY ? this.subLevel.scaleSkyLight(brightness) : brightness;
    }
 }
