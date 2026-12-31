@@ -209,10 +209,6 @@ public final class FlywheelCompat {
             }
         }
 
-        // Drop states for sublevels no longer in the container (belt-and-braces; the
-        // render dispatcher mixin also removes removed sublevels every frame).
-        EMBEDDINGS.keySet().removeIf(subLevel -> !subLevels.contains(subLevel));
-
         for (ClientSubLevel subLevel : subLevels) {
             syncOneSubLevel(subLevel, manager, retryTick);
         }
@@ -343,10 +339,6 @@ public final class FlywheelCompat {
 
         public boolean isPending(BlockEntity be) {
             return this.pendingAdd.containsKey(be);
-        }
-
-        public boolean hasVisuals() {
-            return !this.blockEntities.isEmpty();
         }
 
         public void updateTransforms(dev.ryanhcode.sable.companion.math.Pose3dc renderPose,

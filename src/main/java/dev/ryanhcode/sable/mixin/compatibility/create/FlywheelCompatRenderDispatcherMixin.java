@@ -50,7 +50,8 @@ public abstract class FlywheelCompatRenderDispatcherMixin {
             Map.Entry<ClientSubLevel, FlywheelCompat.FlywheelEmbeddingState> entry = iter.next();
             ClientSubLevel subLevel = entry.getKey();
             FlywheelCompat.FlywheelEmbeddingState state = entry.getValue();
-            if (subLevel.isRemoved() || !state.hasVisuals() || !FlywheelCompatRenderDispatcherMixin.isLevelOf(subLevel, clientLevel)) {
+            // Entity visuals can still own child embeddings when the last block visual is gone.
+            if (subLevel.isRemoved() || !FlywheelCompatRenderDispatcherMixin.isLevelOf(subLevel, clientLevel)) {
                 for (BlockEntity be : state.blockEntities()) {
                     manager.blockEntities().queueRemove(be);
                 }

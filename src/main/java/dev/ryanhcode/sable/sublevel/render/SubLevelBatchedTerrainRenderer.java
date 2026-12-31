@@ -15,6 +15,7 @@ import dev.ryanhcode.sable.api.sublevel.ClientSubLevelContainer;
 import dev.ryanhcode.sable.api.sublevel.SubLevelContainer;
 import dev.ryanhcode.sable.companion.math.BoundingBox3ic;
 import dev.ryanhcode.sable.companion.math.Pose3dc;
+import dev.ryanhcode.sable.mixinterface.sublevel_render.TerrainUniformsExtension;
 import dev.ryanhcode.sable.sublevel.ClientSubLevel;
 import dev.ryanhcode.sable.sublevel.plot.LevelPlot;
 import dev.ryanhcode.sable.sublevel.plot.PlotChunkHolder;
@@ -296,7 +297,9 @@ public final class SubLevelBatchedTerrainRenderer {
                      RenderSystem.getSequentialBuffer(PrimitiveTopology.QUADS).requestIndexCount(maxIndices);
                   }
 
-                  GpuBufferSlice terrainTransform = uniforms.writeTerrainTransform(modelView, atlasWidth, atlasHeight);
+                  GpuBufferSlice terrainTransform = ((TerrainUniformsExtension) uniforms).sable$writeTerrainTransform(
+                     modelView, atlasWidth, atlasHeight, subLevel.getLatestSkyLightScale() / 15.0F
+                  );
                   GpuBufferSlice[] chunkSectionInfos = uniforms.writeChunkSections(infos.toArray(new ChunkSectionInfo[0]));
                   return new DrawSeparate(terrainTransform, drawsPerLayer, maxIndices, chunkSectionInfos);
                }
