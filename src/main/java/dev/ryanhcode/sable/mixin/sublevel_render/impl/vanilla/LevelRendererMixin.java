@@ -237,8 +237,7 @@ public abstract class LevelRendererMixin {
                                                 double var57 = var54.getY() - var30.y();
                                                 double var59 = var54.getZ() - var30.z();
                                                 var5.translate(var55, var57, var59);
-                                                SubLevelMovingBlockRenderState var61 = new SubLevelMovingBlockRenderState();
-                                                var61.sable$setLevel(var32);
+                                                SubLevelMovingBlockRenderState var61 = new SubLevelMovingBlockRenderState(var25);
                                                 var61.blockPos = var54;
                                                 var61.randomSeedPos = var54;
                                                 var61.blockState = var51[var53];

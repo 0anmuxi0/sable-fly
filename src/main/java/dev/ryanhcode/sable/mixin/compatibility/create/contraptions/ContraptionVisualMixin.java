@@ -1,80 +1,76 @@
 package dev.ryanhcode.sable.mixin.compatibility.create.contraptions;
 
-import com.mojang.blaze3d.vertex.PoseStack;
+import com.zurrtum.create.client.content.contraptions.render.ClientContraption;
 import com.zurrtum.create.client.content.contraptions.render.ContraptionVisual;
-import com.zurrtum.create.client.flywheel.api.visualization.VisualEmbedding;
+import com.zurrtum.create.client.flywheel.api.visual.BlockEntityVisual;
+import com.zurrtum.create.client.flywheel.api.visual.DynamicVisual;
 import com.zurrtum.create.client.flywheel.api.visualization.VisualizationContext;
+import com.zurrtum.create.client.flywheel.lib.visual.AbstractBlockEntityVisual;
 import com.zurrtum.create.client.flywheel.lib.visual.AbstractEntityVisual;
 import com.zurrtum.create.content.contraptions.AbstractContraptionEntity;
-import dev.ryanhcode.sable.Sable;
-import dev.ryanhcode.sable.api.sublevel.SubLevelContainer;
-import dev.ryanhcode.sable.companion.math.Pose3dc;
+import com.zurrtum.create.content.contraptions.Contraption;
+import dev.ryanhcode.sable.compatibility.create.ContraptionTransforms;
+import dev.ryanhcode.sable.compatibility.create.flywheel.FlywheelCompat;
 import dev.ryanhcode.sable.sublevel.ClientSubLevel;
-import net.minecraft.util.Mth;
-import net.minecraft.world.level.ChunkPos;
-import org.joml.Vector3d;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.util.LightCoordsUtil;
+import net.minecraft.world.level.BlockAndLightGetter;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/**
- * Contraption visuals created for entities inside a sub-level plot carry plot-virtual
- * coordinates (~+/-20.48M); the vanilla setEmbeddingMatrices feeds those straight into the
- * embedding transform, throwing the structure far off-screen. Project the entity position
- * through the sub-level render pose into parent-world space first (translation-only, matching
- * vanilla's setIdentity+translate shape).
- */
-@Mixin(value = {ContraptionVisual.class}, remap = false)
+@Mixin(value = ContraptionVisual.class, remap = false)
 public abstract class ContraptionVisualMixin extends AbstractEntityVisual<AbstractContraptionEntity> {
-    @Shadow
-    @Final
-    protected VisualEmbedding embedding;
+    @Shadow @Final protected List<BlockEntityVisual<?>> children;
 
-    public ContraptionVisualMixin(VisualizationContext ctx, AbstractContraptionEntity entity, float partialTick) {
-        super(ctx, entity, partialTick);
+    @Shadow public abstract ClientContraption getOrCreateClientContraptionLazy(Contraption contraption);
+
+    protected ContraptionVisualMixin(VisualizationContext context, AbstractContraptionEntity entity, float partialTick) {
+        super(context, entity, partialTick);
     }
 
-    @Inject(method = {"setEmbeddingMatrices"}, at = {@At(value = "HEAD")}, cancellable = true, remap = false)
-    private void sable$setEmbeddingMatrices(float partialTick, CallbackInfo ci) {
-        AbstractContraptionEntity contraption = this.entity;
-        SubLevelContainer container = SubLevelContainer.getContainer(contraption.level());
-        if (container == null) {
-            return;
-        }
-        ChunkPos chunkPos = contraption.chunkPosition();
-        if (!container.inBounds(chunkPos)) {
-            return;
-        }
-        ClientSubLevel subLevel = (ClientSubLevel) Sable.HELPER.getContaining(contraption);
-        if (subLevel == null) {
-            return;
-        }
-        Pose3dc renderPose = subLevel.renderPose();
+    // Nested visuals are not registered with the world light updater. Feed them the same
+    // external light that Create supplies to block entities in its non-instanced renderer.
+    @Inject(method = "beginFrame", at = @At("TAIL"), require = 1)
+    private void sable$relightChildren(DynamicVisual.Context context, CallbackInfo ci) {
+        if (children.isEmpty()) return;
+        ClientSubLevel parent = FlywheelCompat.getContainingSubLevel(entity);
+        if (parent == null) return;
 
-        Vector3d pos = new Vector3d();
-        if (contraption.isPrevPosInvalid()) {
-            pos.set(contraption.getX(), contraption.getY(), contraption.getZ());
-        } else {
-            pos.set(
-                Mth.lerp(partialTick, contraption.xo, contraption.getX()),
-                Mth.lerp(partialTick, contraption.yo, contraption.getY()),
-                Mth.lerp(partialTick, contraption.zo, contraption.getZ())
-            );
+        float pt = context.partialTick();
+        var pose = parent.renderPose(pt);
+        var virtual = getOrCreateClientContraptionLazy(entity.getContraption()).getRenderLevel();
+        for (BlockEntityVisual<?> child : children) {
+            if (!(child instanceof AbstractBlockEntityVisual<?> visual)) continue;
+            // Create gives the child embedding a zero origin, so this position is contraption-local.
+            Vec3 local = Vec3.atCenterOf(visual.getVisualPosition());
+            Vec3 world = pose.transformPosition(entity.toGlobalVector(local, pt));
+            int light = LightCoordsUtil.getLightCoords((BlockAndLightGetter) entity.level(),
+                    BlockPos.containing(world.x, world.y, world.z));
+            virtual.setExternalLight(light);
+            try {
+                visual.updateLight(pt);
+            } finally {
+                virtual.resetExternalLight();
+            }
         }
+    }
 
-        // 26.2 embedding pipeline: SubLevelEmbedding.updateTransforms already applies the
-        // sub-level renderPose to this embedding every frame (see FlywheelCompatRenderDispatcherMixin
-        // line 61). Applying renderPose.transformPosition here too is a double transform — it throws
-        // the structure off-screen. Only normalize from plot-virtual coords to the embedding origin.
-        net.minecraft.core.Vec3i origin = this.renderOrigin();
-        pos.sub(origin.getX(), origin.getY(), origin.getZ());
-
-        PoseStack matrix = new PoseStack();
-        matrix.translate(pos.x, pos.y, pos.z);
-        this.embedding.transforms(matrix.last().pose(), matrix.last().normal());
-        ci.cancel();
+    // EntityStorage supplies the plot embedding. Create owns its child embedding and must
+    // run setEmbeddingMatrices unchanged, including the visual-specific pivot and rotation.
+    // Section tracking, unlike that local transform, expects an absolute world box.
+    @Redirect(method = "checkAndUpdateLightSections", at = @At(value = "INVOKE",
+            target = "Lcom/zurrtum/create/content/contraptions/AbstractContraptionEntity;getBoundingBox()Lnet/minecraft/world/phys/AABB;"))
+    private AABB sable$worldLightBounds(AbstractContraptionEntity entity) {
+        ClientSubLevel parent = FlywheelCompat.getContainingSubLevel(entity);
+        AABB box = entity.getBoundingBox();
+        return parent == null ? box : ContraptionTransforms.worldBounds(box, parent.renderPose());
     }
 }
