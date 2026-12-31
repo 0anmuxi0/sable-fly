@@ -25,6 +25,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.Entity.RemovalReason;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -89,8 +90,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  *
  * <p><b>结论与做法</b>：26.1.2 没有等价的 bounciness 机制，所以<b>不能</b>再用 sub-level 内的方块
  * 去覆盖落块处理 —— 那既没有语义等价物，又会引入"临时坐标平移"从而干扰跳跃/移动速度。
- * 因此本 mixin <b>完全不拦截</b> {@code Block.updateEntityMovementAfterFallOn}，
- * 让 sub-level 上的落地走<b>原版</b>语义（Y 速度清零），与主世界手感一致。
+ * Only suppress false fall callbacks. Actual vertical hits still use the vanilla block implementation.
  *
  * <p><b>例外</b>：{@code entity_rotations_and_riding.BlockMixin} 的 @Redirect 会对同一方法做
  * <b>旋转校正</b>（仅当实体处于带旋转的 sub-level 时，把 Y 速度清零的方向改为 sub-level 局部 up；
@@ -160,6 +160,18 @@ public abstract class EntityMixin implements EntityMovementExtension {
       operation.call(instance, this.verticalCollisionBelow, this.horizontalCollision, movement);
    }
 
+   // Vanilla compares requested and resolved Y exactly. Substep rounding or inherited motion
+   // can change Y without hitting anything, so only run the block callback for an actual hit.
+   @WrapOperation(
+      method = "move(Lnet/minecraft/world/entity/MoverType;Lnet/minecraft/world/phys/Vec3;)V",
+      at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/Block;updateEntityMovementAfterFallOn(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/world/entity/Entity;)V")
+   )
+   private void sable$afterVerticalCollision(Block block, BlockGetter level, Entity entity, Operation<Void> original) {
+      if (this.sable$collisionInfo == null || this.sable$collisionInfo.verticalCollision) {
+         original.call(block, level, entity);
+      }
+   }
+
    /**
     * 让"坠落伤害 / 落地音效"按 <b>sub-level 内</b>脚下的方块计算，
     * 而不是父世界坐标处的空气。
@@ -181,8 +193,6 @@ public abstract class EntityMixin implements EntityMovementExtension {
     * 直接取父世界的方块状态会取到空气，所以这里把实体临时投影到 sub-level 局部坐标系
     * 再取方块状态。
     *
-    * <p>注意：这<b>不是</b>弹跳处理。26.1.2 没有 bounciness 机制（见类注释），
-    * 本 mixin 不拦截 {@code Block.updateEntityMovementAfterFallOn}。
     * 另外 {@code pushEntityLocal} / {@code popEntityLocal} 对速度做的是
     * {@code transformNormalInverse} / {@code transformNormal} 这对<b>互逆</b>变换，
     * 所以不改变实体的实际移动速度。
