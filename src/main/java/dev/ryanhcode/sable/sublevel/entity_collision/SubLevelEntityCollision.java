@@ -266,11 +266,6 @@ public class SubLevelEntityCollision {
                            }
 
                            if (maxMTV.lengthSquared() > 0.0) {
-                              if (collisionInfo.trackingSubLevel == null) {
-                                 collisionInfo.trackingSubLevel = subLevel;
-                                 stopTrackingAtEnd = false;
-                              }
-
                               Vector3dc localMtv = subLevelPose.transformNormalInverse(maxMTV, sink.localMtv).normalize();
                               int offsetX = (int)Math.round(localMtv.x());
                               int offsetY = (int)Math.round(localMtv.y());
@@ -352,6 +347,7 @@ public class SubLevelEntityCollision {
                                           swappedTrackingAlready = true;
                                           collisionInfo.trackingSubLevel = subLevel;
                                        }
+                                       stopTrackingAtEnd = false;
 
                                        entityUp.mul(maxMTV.length() / dot, maxMTV);
                                     }
