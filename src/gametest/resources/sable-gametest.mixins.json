@@ -2,5 +2,5 @@
   "required": true,
   "package": "dev.ryanhcode.sable.gametest.mixin",
   "compatibilityLevel": "JAVA_25",
-  "mixins": ["GameTestOriginMixin"]
+  "mixins": ["GameTestOriginMixin", "ContraptionColliderInvoker"]
 }
