@@ -231,8 +231,7 @@ public abstract class LevelRendererMixin {
                                                 double offsetY = blockPos.getY() - rotationPoint.y();
                                                 double offsetZ = blockPos.getZ() - rotationPoint.z();
                                                 subLevelPoseStack.translate(offsetX, offsetY, offsetZ);
-                                                SubLevelMovingBlockRenderState movingBlockState = new SubLevelMovingBlockRenderState();
-                                                movingBlockState.sable$setLevel(subLevelLevel);
+                                                SubLevelMovingBlockRenderState movingBlockState = new SubLevelMovingBlockRenderState(subLevel);
                                                 movingBlockState.blockPos = blockPos;
                                                 movingBlockState.randomSeedPos = blockPos;
                                                 movingBlockState.blockState = states[i];

@@ -64,7 +64,7 @@ fabricApi {
         createSourceSet = true
         modId = "sable-gametest"
         enableGameTests = true
-        enableClientGameTests = false
+        enableClientGameTests = project.hasProperty("clientTests")
         eula = true
         clearRunDirectory = true
     }
